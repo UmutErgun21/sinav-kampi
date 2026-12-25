@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kent Üniversitesi — Türk Dili & İnkılap Güz Sınavı</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --no: #ef4444;
+      --no-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.14);
+      --no: #f87171;
+      --no-bg: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      opacity: 0.9;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .start-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .start-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .option-group {
+      margin-bottom: 18px;
+    }
+
+    .option-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .toggle-row strong {
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .toggle-row small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--surface-2);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider {
+      background: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--surface-2);
+    }
+
+    /* Quiz Screen */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .timer {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer.danger {
+      background: var(--no-bg);
+      color: var(--no);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--no);
+      background: var(--no-bg);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--no);
+      color: #fff;
+    }
+
+    .feedback {
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+
+    .feedback.no {
+      background: var(--no-bg);
+      border-color: var(--no);
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Result Screen */
+    .score-box {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat .num {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .stat.ok .num { color: var(--ok); }
+    .stat.no .num { color: var(--no); }
+    .stat.tot .num { color: var(--text); }
+
+    .stat .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .wrong-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border-left: 4px solid var(--no);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .wrong-item .wq {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .wrong-item .wa {
+      color: var(--no);
+      margin-bottom: 2px;
+    }
+
+    .wrong-item .wc {
+      color: var(--ok);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .wrong-item .we {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 18px;
+      padding-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px; }
+      .question-text { font-size: 1.05rem; }
+      .score-big { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Sınav Kampı Quiz</h1>
+        <span>Türk Dili I & İnkılap Tarihi I</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Temayı değiştir">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Açık</span>
+      </button>
+    </header>
+
+    <!-- BAŞLANGIÇ EKRANI -->
+    <section class="card" id="startScreen">
+      <h2 class="start-title">Sınava Hazır mısın?</h2>
+      <p class="start-desc">
+        Türk Dili I ve Atatürk İlkeleri ve İnkılap Tarihi I güz dönemi örnek sorularından oluşan hızlı quiz. Her soruda anında doğru/yanlış ve kısa açıklama gösterilir.
+      </p>
+
+      <div class="option-group">
+        <span class="option-label">Ders Seçimi</span>
+        <div class="pill-row" id="subjectPills">
+          <button type="button" class="pill active" data-value="all">Karışık (Tümü)</button>
+          <button type="button" class="pill" data-value="Türk Dili">Türk Dili I</button>
+          <button type="button" class="pill" data-value="İnkılap Tarihi">İnkılap Tarihi I</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Soru Sayısı</span>
+        <div class="pill-row" id="countPills">
+          <button type="button" class="pill active" data-value="10">10 Soru</button>
+          <button type="button" class="pill" data-value="15">15 Soru</button>
+          <button type="button" class="pill" data-value="20">20 Soru</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <strong>Soru Başına Süre Sayacı</strong>
+          <small>Açık olduğunda her soru için 30 saniye verilir</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="timerToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="button" class="primary-btn" id="startBtn">Sınavı Başlat</button>
+    </section>
+
+    <!-- SORU EKRANI -->
+    <section class="card hidden" id="quizScreen">
+      <div class="quiz-top">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" id="subjectBadge">Türk Dili</span>
+          <span id="counterText">Soru 1 / 10</span>
+        </div>
+        <div class="timer" id="timerBox">30 sn</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="feedback hidden" id="feedbackBox">
+        <strong id="feedbackTitle"></strong>
+        <span id="feedbackDesc"></span>
+      </div>
+
+      <button type="button" class="primary-btn hidden" id="nextBtn">Sonraki Soru →</button>
+    </section>
+
+    <!-- SONUÇ EKRANI -->
+    <section class="card hidden" id="resultScreen">
+      <div class="score-box">
+        <div class="score-big" id="scoreValue">0</div>
+        <div class="score-label" id="scoreSubtitle">100 üzerinden toplam puan</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat ok">
+          <div class="num" id="okCount">0</div>
+          <div class="lbl">Doğru</div>
+        </div>
+        <div class="stat no">
+          <div class="num" id="noCount">0</div>
+          <div class="lbl">Yanlış / Boş</div>
+        </div>
+        <div class="stat tot">
+          <div class="num" id="totCount">0</div>
+          <div class="lbl">Toplam</div>
+        </div>
+      </div>
+
+      <div id="wrongSection">
+        <h3 style="font-size:1rem; margin-bottom:10px;">Yanlış Yapılan / Süresi Dolan Sorular</h3>
+        <div class="wrong-list" id="wrongList"></div>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" class="primary-btn" id="retryBtn">Tekrar Çöz</button>
+        <button type="button" class="secondary-btn" id="homeBtn">Ayarlara Dön</button>
+      </div>
+    </section>
+
+    <footer>Çift tıklayıp direkt çalışır · Kurulum ve kütüphane gerektirmez</footer>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      // TÜRK DİLİ I
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdakilerden hangisi dilekçe ile ilgili yanlış bir bilgidir?",
+        options: [
+          "Adres sol alt köşeye yazılır.",
+          "Yazma nedeni ayrıntılı anlatılır.",
+          "Beyaz ve çizgisiz bir kâğıda yazılır.",
+          "Kısaltma yapılmadan kurum adı yazılır."
+        ],
+        answer: 1,
+        explanation: "Dilekçede yazma nedeni ayrıntılı değil, kısa, öz ve net bir dille anlatılır."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdakilerden hangisi ağızların (diyalekt) özelliklerinden biri değildir?",
+        options: [
+          "Resmî ortamlarda kullanımı genellikle tercih edilmez.",
+          "Yazılı gelenekleri vardır.",
+          "Okullarda öğretilmez.",
+          "İletişim alanı sınırlıdır."
+        ],
+        answer: 1,
+        explanation: "Ağızlar yalnızca konuşma dilinde yaşar; yazılı gelenekleri yoktur."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdaki kelimelerden hangisi küçük ünlü uyumuna uymaz?",
+        options: ["öğretici", "karanlık", "sevgili", "kavun"],
+        answer: 3,
+        explanation: "Düz ünlüden (a) sonra yuvarlak ünlü (u) geldiği için 'kavun' küçük ünlü uyumuna uymaz."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdaki sözcüklerden hangisinde ünsüz türemesi vardır?",
+        options: ["bahsetmek", "nakletmek", "affetmek", "seyretmek"],
+        answer: 2,
+        explanation: "'Af + etmek' birleşirken 'f' ünsüzü türeyerek 'affetmek' olur."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdaki cümlelerden hangisinde kesme (') işaretinin kullanımı yanlıştır?",
+        options: [
+          "Onlar da biz de bir daha Side'ye gitmedik.",
+          "Erzincan'lı bir arkadaşına yardım etmiş.",
+          "TRT'nin yeni vericisi bugün hizmete giriyor.",
+          "Ankara'nın bu kesimine yazın su verilmiyor."
+        ],
+        answer: 1,
+        explanation: "Özel adlara gelen yapım ekleri (-lı, -li vb.) kesme işaretiyle ayrılmaz; doğrusu 'Erzincanlı'dır."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Türklerin tarih boyunca kullandığı alfabelerin kronolojik sırası hangisidir?",
+        options: [
+          "Uygur - Göktürk - Arap - Kiril - Latin",
+          "Göktürk - Uygur - Arap - Kiril - Latin",
+          "Göktürk - Arap - Uygur - Kiril - Latin",
+          "Arap - Göktürk - Uygur - Kiril - Latin"
+        ],
+        answer: 1,
+        explanation: "Doğru kronolojik sıra: Göktürk → Uygur → Arap → Kiril → Latin."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Kaşgarlı Mahmud tarafından yazılan ve Türk dilinin bilinen ilk sözlüğü kabul edilen eser hangisidir?",
+        options: [
+          "Kutadgu Bilig",
+          "Atabetü'l Hakayık",
+          "Divanü Lugati't-Türk",
+          "Muhakemetü'l-Lügateyn"
+        ],
+        answer: 2,
+        explanation: "Divanü Lugati't-Türk, Türkçenin bilinen ilk sözlüğüdür ve halk edebiyatından ilk örnekleri içerir."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdakilerden hangisi Türkçenin lehçelerine örnektir?",
+        options: ["Özbekçe", "Azerice", "Yakutça", "Trabzon ağzı"],
+        answer: 2,
+        explanation: "En eskiden ayrılan kollar olan Yakutça ve Çuvaşça Türkçenin lehçeleridir."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdaki kelimelerin hangisinde göçüşme (seslerin yer değiştirmesi) yoktur?",
+        options: ["kiprik", "sarımsak", "eşki", "körpü"],
+        answer: 1,
+        explanation: "'Kirpik > kiprik', 'ekşi > eşki', 'köprü > körpü' göçüşme örneğidir; 'sarımsak'ta göçüşme yoktur."
+      },
+      {
+        subject: "Türk Dili",
+        q: "Aşağıdaki cümlelerden hangisinin sonuna soru işareti (?) getirilmez?",
+        options: [
+          "İzmir'e taşındığımızda ben kaç yaşındaydım, şimdi hatırlamıyorum",
+          "Siz buraya ilk kez Halil Rıfkı ile mi geldiniz",
+          "Bu saatte gidersek yer bulabilir miyiz, ne dersiniz",
+          "Orada yer yoksa başka bir yere mi gidelim"
+        ],
+        answer: 0,
+        explanation: "Cümle gerçek bir soru sormadığı (bildirme/hatırlamama anlamı taşıdığı) için sonuna nokta konur."
+      },
+
+      // İNKILAP TARİHİ I
+      {
+        subject: "İnkılap Tarihi",
+        q: "Erzurum Kongresi'nin toplanış ve aldığı kararlar bakımından özelliği nedir?",
+        options: [
+          "Toplanışı ulusal, kararları bölgeseldir.",
+          "Toplanışı bölgesel, kararları ulusaldır.",
+          "Hem toplanışı hem kararları yalnızca bölgeseldir.",
+          "Saltanatın kaldırıldığı kongredir."
+        ],
+        answer: 1,
+        explanation: "Doğu illerini korumak için bölgesel toplanmış ancak tüm yurdu ilgilendiren ulusal kararlar almıştır."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Manda ve himaye fikri kesin olarak hangi kongrede reddedilmiştir?",
+        options: [
+          "Erzurum Kongresi",
+          "Sivas Kongresi",
+          "Alaşehir Kongresi",
+          "Balıkesir Kongresi"
+        ],
+        answer: 1,
+        explanation: "İlk kez Erzurum'da reddedilen manda ve himaye, Sivas Kongresi'nde kesin olarak reddedilmiştir."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Temsil Heyeti'nin İstanbul Hükümeti tarafından resmen tanınması hangi gelişmeyle olmuştur?",
+        options: [
+          "Amasya Görüşmeleri",
+          "Sivas Kongresi",
+          "Mudanya Ateşkesi",
+          "Lozan Barış Antlaşması"
+        ],
+        answer: 0,
+        explanation: "20–22 Ekim 1919'da Bahriye Nazırı Salih Paşa ile yapılan Amasya Görüşmeleriyle Temsil Heyeti tanındı."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Misak-ı Millî'nin kabul edilmesinin hemen ardından İtilaf Devletleri'nin yaptığı hareket hangisidir?",
+        options: [
+          "Paris Barış Konferansı'nı toplamaları",
+          "16 Mart 1920'de İstanbul'u resmen işgal etmeleri",
+          "Gümrü Antlaşması'nı imzalamaları",
+          "Tekâlif-i Milliye Emirlerini yayınlamaları"
+        ],
+        answer: 1,
+        explanation: "28 Ocak 1920'de kabul edilen Misak-ı Millî'den rahatsız olan İtilaf Devletleri 16 Mart 1920'de İstanbul'u resmen işgal etti."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Sevr Barış Antlaşması'nda kapitülasyonlarla ilgili hangi karar yer almıştır?",
+        options: [
+          "Tamamen kaldırılmıştır.",
+          "Yalnızca Fransa için kaldırılmıştır.",
+          "Genişletilerek yeniden yürürlüğe konmuştur.",
+          "10 yıllığına ertelenmiştir."
+        ],
+        answer: 2,
+        explanation: "Klasik sınav tuzağı: Sevr'de kapitülasyonlar genişletilmiştir; kaldırılması Lozan Barış Antlaşması'ndadır."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "TBMM Hükümeti'nin yabancı bir devletle imzaladığı ilk antlaşma hangisidir?",
+        options: [
+          "Moskova Antlaşması",
+          "Gümrü Antlaşması",
+          "Kars Antlaşması",
+          "Ankara İtilafnamesi"
+        ],
+        answer: 1,
+        explanation: "3 Aralık 1920'de Ermenistan ile imzalanan Gümrü Antlaşması TBMM'nin ilk uluslararası antlaşmasıdır."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Tekâlif-i Milliye (Ulusal Yükümlülükler) Emirleri hangi savaşın öncesinde çıkarılmıştır?",
+        options: [
+          "Birinci İnönü Savaşı",
+          "İkinci İnönü Savaşı",
+          "Sakarya Meydan Savaşı",
+          "Büyük Taarruz"
+        ],
+        answer: 2,
+        explanation: "Başkomutan Mustafa Kemal Paşa, 7–8 Ağustos 1921'de Sakarya Meydan Savaşı öncesinde Tekâlif-i Milliye Emirlerini yayınladı."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Mustafa Kemal Paşa'ya 'Gazilik' unvanı ve 'Mareşallik' rütbesi hangi savaştan sonra verilmiştir?",
+        options: [
+          "Sakarya Meydan Savaşı",
+          "Birinci İnönü Savaşı",
+          "İkinci İnönü Savaşı",
+          "Büyük Taarruz"
+        ],
+        answer: 0,
+        explanation: "TBMM, Sakarya zaferinin ardından 19 Eylül 1921 tarihli kanunla bu unvan ve rütbeyi vermiştir."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Mudanya Ateşkes Antlaşması'nda (11 Ekim 1922) Türkiye'yi kim temsil etmiştir?",
+        options: [
+          "Kâzım Karabekir Paşa",
+          "İsmet Paşa",
+          "Refet Paşa",
+          "Rauf Bey"
+        ],
+        answer: 1,
+        explanation: "Mudanya'da Türkiye'yi Batı Cephesi Komutanı İsmet Paşa temsil etti; Doğu Trakya savaşsız kurtarıldı."
+      },
+      {
+        subject: "İnkılap Tarihi",
+        q: "Lozan Barış Antlaşması'na göre Yunanistan savaş tazminatı olarak Türkiye'ye nereyi bırakmıştır?",
+        options: [
+          "Ege Adaları",
+          "Karaağaç ve çevresi",
+          "Batı Trakya",
+          "Gökçeada ve Bozcaada"
+        ],
+        answer: 1,
+        explanation: "Yunanistan'ın mali durumu nedeniyle nakit tazminat yerine Karaağaç ve çevresi Türkiye'ye bırakıldı."
+      }
+    ];
+
+    // DOM
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const subjectPills = document.getElementById("subjectPills");
+    const countPills = document.getElementById("countPills");
+    const timerToggle = document.getElementById("timerToggle");
+    const startBtn = document.getElementById("startBtn");
+
+    const subjectBadge = document.getElementById("subjectBadge");
+    const counterText = document.getElementById("counterText");
+    const timerBox = document.getElementById("timerBox");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDesc = document.getElementById("feedbackDesc");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const scoreValue = document.getElementById("scoreValue");
+    const scoreSubtitle = document.getElementById("scoreSubtitle");
+    const okCount = document.getElementById("okCount");
+    const noCount = document.getElementById("noCount");
+    const totCount = document.getElementById("totCount");
+    const wrongSection = document.getElementById("wrongSection");
+    const wrongList = document.getElementById("wrongList");
+    const retryBtn = document.getElementById("retryBtn");
+    const homeBtn = document.getElementById("homeBtn");
+
+    // State
+    let selectedSubject = "all";
+    let selectedCount = 10;
+    let useTimer = true;
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let correctTotal = 0;
+    let wrongItems = [];
+    let timerId = null;
+    let timeLeft = 30;
+    let answered = false;
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Theme
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Açık";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Koyu";
+      }
+      try { localStorage.setItem("quiz_theme", theme); } catch {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem("quiz_theme") || "dark"; } catch { return "dark"; }
+    })();
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Pill selection
+    function bindPills(container, onChange) {
+      container.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          onChange(btn.dataset.value);
+        });
+      });
+    }
+
+    bindPills(subjectPills, val => selectedSubject = val);
+    bindPills(countPills, val => selectedCount = Number(val));
+
+    // Helpers
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!useTimer) {
+        timerBox.classList.add("hidden");
+        return;
+      }
+      timerBox.classList.remove("hidden", "danger");
+      timeLeft = 30;
+      timerBox.textContent = `${timeLeft} sn`;
+      timerId = setInterval(() => {
+        timeLeft--;
+        timerBox.textContent = `${timeLeft} sn`;
+        if (timeLeft <= 8) timerBox.classList.add("danger");
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleAnswer(-1, true);
+        }
+      }, 1000);
+    }
+
+    // Quiz Flow
+    function startQuiz() {
+      useTimer = timerToggle.checked;
+      let pool = selectedSubject === "all"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(item => item.subject === selectedSubject);
+
+      quizQuestions = shuffle(pool).slice(0, Math.min(selectedCount, pool.length));
+      currentIndex = 0;
+      correctTotal = 0;
+      wrongItems = [];
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+
+      subjectBadge.textContent = item.subject;
+      counterText.textContent = `Soru ${currentIndex + 1} / ${total}`;
+      progressFill.style.width = `${((currentIndex) / total) * 100}%`;
+      questionText.textContent = item.q;
+
+      feedbackBox.classList.add("hidden");
+      feedbackBox.classList.remove("ok", "no");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = currentIndex === total - 1 ? "Sonuçları Gör" : "Sonraki Soru →";
+
+      optionsBox.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx, false));
+        optionsBox.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function handleAnswer(selectedIndex, timedOut) {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const item = quizQuestions[currentIndex];
+      const buttons = optionsBox.querySelectorAll(".opt-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedIndex === item.answer;
+      buttons[item.answer].classList.add("correct");
+
+      if (isCorrect) {
+        correctTotal++;
+        feedbackBox.classList.add("ok");
+        feedbackTitle.textContent = "Doğru cevap!";
+      } else {
+        if (selectedIndex >= 0) buttons[selectedIndex].classList.add("wrong");
+        wrongItems.push({
+          q: item.q,
+          userAnswer: timedOut ? "Süre doldu (Boş)" : item.options[selectedIndex],
+          correctAnswer: item.options[item.answer],
+          explanation: item.explanation
+        });
+        feedbackBox.classList.add("no");
+        feedbackTitle.textContent = timedOut ? "Süre doldu!" : "Yanlış cevap.";
+      }
+
+      feedbackDesc.textContent = item.explanation;
+      feedbackBox.classList.remove("hidden");
+      progressFill.style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
+      nextBtn.classList.remove("hidden");
+    }
+
+    function showResults() {
+      stopTimer();
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = quizQuestions.length;
+      const wrongCount = total - correctTotal;
+      const score = Math.round((correctTotal / total) * 100);
+
+      scoreValue.textContent = `${score}`;
+      scoreSubtitle.textContent =
+        score >= 85 ? "Harika iş! Sınava hazırsın." :
+        score >= 60 ? "İyi gidiyorsun, yanlışlarına göz at." :
+        "Biraz daha tekrar edip tekrar dene!";
+
+      okCount.textContent = correctTotal;
+      noCount.textContent = wrongCount;
+      totCount.textContent = total;
+
+      if (wrongItems.length === 0) {
+        wrongSection.classList.add("hidden");
+      } else {
+        wrongSection.classList.remove("hidden");
+        wrongList.innerHTML = "";
+        wrongItems.forEach(w => {
+          const div = document.createElement("div");
+          div.className = "wrong-item";
+          div.innerHTML = `
+            <div class="wq">${w.q}</div>
+            <div class="wa">Senin cevabın: ${w.userAnswer}</div>
+            <div class="wc">Doğru cevap: ${w.correctAnswer}</div>
+            <div class="we">${w.explanation}</div>
+          `;
+          wrongList.appendChild(div);
+        });
+      }
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+    retryBtn.addEventListener("click", startQuiz);
+    homeBtn.addEventListener("click", () => {
+      stopTimer();
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
