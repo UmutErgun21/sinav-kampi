@@ -28,6 +28,16 @@ button:not(.flip):active{transform:scale(.98)}
 @keyframes tl{to{opacity:0;transform:translateX(-36px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #10b981aa}100%{box-shadow:0 0 0 12px #10b98100}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+body{background:radial-gradient(900px 500px at 0 0,#4f46e533,transparent),radial-gradient(700px 500px at 100% 100%,#d9770626,transparent),var(--bg);background-attachment:fixed}
+.c,button,select,input{background-color:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+button.p{background:var(--a)}button.ok{background:#10b98133}button.no{background:#ef444433}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px}
+.grid{display:grid;gap:0 12px;grid-template-columns:1fr}.big{font-size:30px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;min-height:36px;padding:5px 12px;margin:0}
+.fx{position:fixed;width:8px;height:12px;left:50%;top:45%;pointer-events:none;z-index:9}
+@media(min-width:850px){main{max-width:1040px}.grid{grid-template-columns:1fr 1fr}nav{left:50%;right:auto;bottom:14px;width:620px;transform:translateX(-50%);border:1px solid var(--line);border-radius:18px;overflow:hidden}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="m"></main><nav id="n"></nav>
 <script>
@@ -67,7 +77,14 @@ const INK=`8|Erzurum Kongresi’nin başkanı kimdir?|Mustafa Kemal Paşa|Rauf B
 // Türk Dili soruları aynı biçimde buraya eklenecek
 const TR=``;
 // ders|konu|başlık|özet|tuzak
-const HAP=`i|8|Erzurum ve Sivas|Erzurum: bölgesel toplanış, ilk Temsil Heyeti. Sivas (4–11 Eylül 1919): tüm cemiyetler birleşti.|Manda Erzurum’da da reddedildi ama “kesin karar” Sivas’tır.
+const HAP=`t|Yazım|Ayrı ve bitişik|Pek çok, her şey, sağ ol, on beş ayrı; birkaç, birçok, herkes, yalnız bitişik.|“Herkes” z ile yazılmaz.
+t|Noktalama|Noktalama|Sıralı cümleler içinde virgül varsa noktalı virgül; açıklama öncesi iki nokta.|“Ne zaman geleceğini bilmiyorum.” cümlesine soru işareti konmaz.
+t|Tarih|Alfabeler|Göktürk, Uygur, Arap, Kiril, Latin. En uzun: Arap.|Ders anahtarında millî alfabe Uygur.
+t|Tarih|İlk eserler|Orhun Abideleri; Kutadgu Bilig (Yusuf Has Hacip); Divanü Lugati’t-Türk (Kaşgarlı).|Muhakemetü’l-Lügateyn Ali Şir Nevâyî’nindir.
+t|Anlam|Anlam türleri|Temel, yan (ayakkabının burnu), mecaz (sıcak gülüş), terim.|“Geniş düşünmek” nitel anlamdır.
+t|Cümle|Cümle türleri|Sıralı: birden çok yargı. Basit: tek yargı. Devrik: yüklem sonda değil.|Yüklem isimse ad cümlesidir.
+t|Dilekçe|Dilekçe ve söz türleri|Adres sol alt, imza sağ alt; kısa ve öz. Alkış iyi dilek, kargış beddua.|Tarih sol üste yazılmaz.
+i|8|Erzurum ve Sivas|Erzurum: bölgesel toplanış, ilk Temsil Heyeti. Sivas (4–11 Eylül 1919): tüm cemiyetler birleşti.|Manda Erzurum’da da reddedildi ama “kesin karar” Sivas’tır.
 i|9|Amasya ve Misak-ı Millî|Amasya 20–22 Ekim 1919; Misak 28 Ocak; işgal 16 Mart 1920.|Meclis açılışı 12 Ocak, Misak’ın kabulü 28 Ocak.
 i|10|Sevr ve Lozan|Sevr (10 Ağustos 1920): kapitülasyonlar genişler. Lozan (24 Temmuz 1923): tamamen kalkar.|Sevr uygulanamadı.
 i|11|Cepheler|Gümrü 3 Aralık 1920; I. İnönü 6–10 Ocak, Londra, Moskova 16 Mart 1921.|Güney: Fransa ve Ermeniler. Batı: Yunanistan.
@@ -78,11 +95,2532 @@ t|Dil|Lehçe, şive, ağız|Lehçe: Yakutça, Çuvaşça. Şive: Azerice, Özbek
 t|Yazım|Kesme işareti|Özel ada gelen çekim eki ayrılır: Ankara’ya.|Yapım eki ayrılmaz: Ankaralı.
 t|Ses|Ses olayları|Ünlü düşmesi: burnu. Ünsüz türemesi: hissetmek. Göçüşme: körpü.|Küçücük: ünsüz düşmesi.`;
 const parse=(s,d)=>s.trim()?s.trim().split('\n').map((l,i)=>{let[u,q,a,w,e]=l.split('|');if(a=='D'||a=='Y'){w=a=='D'?'Yanlış':'Doğru';a=a=='D'?'Doğru':'Yanlış'}return{id:d+i,d,u,q,a,w:w.split(';'),e}}):[];
-const TRQ=[{"id": "t10-1", "d": "t", "u": "Sözcükte Anlam", "q": "“Bu kumaş yazın giyilmez, insanı pişirir.” cümlesinde altı çizili sözcük hangi anlamda kullanılmıştır?<br><small>Altı çizili: pişirir</small>", "a": "Mecaz anlam", "w": ["Temel anlam", "Yan anlam", "Eşanlam", "Karşıt anlam"], "e": "Pişirmek burada mecazdır."}, {"id": "t10-2", "d": "t", "u": "Sözcükte Anlam", "q": "Aşağıdaki cümlelerin hangisinde sakin sözcüğü “Gürültü ve patırtıdan uzak, sessiz” anlamında kullanılmıştır?", "a": "Sokak hiç olmadığı kadar sakindi.", "w": ["Hatta bazen kendimi hepsinden fazla sakin buluyorum.", "Sakin bir hayat isterdi.", "Kızacak zannettim, fakat her şeye rağmen çok sakin.", "Hiçbiri"], "e": "Sessiz sokak anlamı."}, {"id": "t10-3", "d": "t", "u": "Sözcükte Anlam", "q": "“Sıcak” sözcüğü aşağıdaki cümlelerin hangisinden mecaz anlamda kullanılmıştır?", "a": "Sıcak bir gülümsemeyle baktı.", "w": ["Bugün hava ne kadar sıcak!", "Bu sıcakta oturamam.", "Sıcak etkisini artıracak gibi.", "Sıcak hava yurdu ter etti."], "e": "Sıcak gülümseme mecazdır."}, {"id": "t10-4", "d": "t", "u": "Sözcükte Anlam", "q": "Yazılışları ve söylenişleri aynı olan bazı sözcüklerin anlam bakımından farklı olması durumuna ……………… adı verilir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?", "a": "Eşseslilik", "w": ["Karşıt anlamlılık", "Yan anlam", "Yakın anlam", "Mecaz anlam"], "e": "Eş seslilik."}, {"id": "t10-5", "d": "t", "u": "Sözcükte Anlam", "q": "İki sözcüğün anlam bakımından birbirine aykırı iki anlam belirtmesine karşıt anlamlılık denir. Buna göre aşağıdaki cümlelerin hangisinde karşıt(zıt) anlamlı kelimeler vardır?", "a": "Ne bir adım ileriye, ne bir adım geriye gidebiliyorlardı.", "w": ["Hava soğur soğumaz ortalıktan kayboldular.", "Neden sözlerim asla dinlenmiyor.", "Uyur uyumaz yanıma gel.", "Gide gide bir ulu çınar gördüler."], "e": "İleri ve geri zıttır."}, {"id": "t10-6", "d": "t", "u": "Sözcükte Anlam", "q": "“Bu kişi hakkında bildiklerimi, size dilimin döndüğü kadar anlatayım.” cümlesinde altı çizili sözcük hangi anlamda kullanılmıştır?<br><small>Altı çizili: dilimin döndüğü kadar</small>", "a": "Anlatmaya gücü yettiği kadar", "w": ["En doğru biçimde", "Kısa ve öz biçimde", "En ince ayrıntısına kadar", "Yavaş ve anlaşılır biçimde"], "e": "Gücü yettiğince demektir."}, {"id": "t10-7", "d": "t", "u": "Sözcükte Anlam", "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözcük nicel anlamda kullanılmamıştır?<br><small>Altı çizili: A ılık, B sıcak, C geniş, D ağır, E küçük</small>", "a": "Geniş düşünürsen hoşgörünün insan için vazgeçilmez olduğunu anlarsın.", "w": ["Ilık bir duş alırsan kendine gelirsin; ama yine de bazı şeyleri oluruna bırakmayı öğrenmelisin.", "Sıcak bir yaz gününde nerede tatil yapılacağını iyi bilirim ben de.", "Sırtındaki ağır çantayla yürümekte gerçekten zorlanıyordu.", "Küçük bir tabağın içine doldurduğun onca yemekle zayıflayabileceğini mi zannediyorsun?"], "e": "Geniş düşünmek niteldir."}, {"id": "t10-8", "d": "t", "u": "Sözcükte Anlam", "q": "Aşağıdaki dizelerin hangisinde soyut anlamlı sözcüğe yer verilmemiştir?", "a": "Tahtayı kurt oydu, taş yosunlandı.", "w": ["Yan yana sessizce mevsimle keder.", "Hicrana aldanmış kalbimde geçsin.", "Esen rüzgârlara sen neşeni ver.", "Bunca güzelliği nasıl koyup gideceğiz?"], "e": "Tahta, kurt, taş, yosun somuttur."}, {"id": "t11-1", "d": "t", "u": "Cümle", "q": "Aşağıdakilerden hangisi bir sıralı cümledir?", "a": "Şafaktan önce uyandım, bahar odamdaydı.", "w": ["Mayıs çiçekleri etrafa güzel bir koku yaydı.", "Cihanda lezzet alınmaz bu duygudan fazla", "Bir serinlik duyarız ondaki büyük huzurdan", "Yarın boynu bükük döneceğim odama"], "e": "İki yargı virgülle bağlanmış."}, {"id": "t11-2", "d": "t", "u": "Cümle", "q": "Aşağıdakilerden hangisi yüklemine göre diğerlerinden farklı bir cümledir?", "a": "Bana tuhaf bir biçimde saygılı davranmaya çalışıyordu.", "w": ["Ertesi gün, onlar için koşuşturmayla geçen sıkıntılı bir gündü.", "İçeri girdiğimde evin her tarafı derli topluydu.", "Yıllar önce tanımış olduğum adama benzerliği pek azdı.", "Yaşlı adam ağlamamak için kendini zor tutuyor gibiydi."], "e": "E eylem, diğerleri ad cümlesidir."}, {"id": "t11-3", "d": "t", "u": "Cümle", "q": "(I) Kendimi neşeli hissediyordum. (II)Bunun belli bir nedeni, bir açıklaması yoktu. (III)En küçük şey bile gülümsetiyordu beni. (IV)Bakışlarımda hayretten başka bir şey okunmuyordu. (V)Sanki bir parçam genişliyor, farklı bir biçimde soluk alıyordu.<br><br>Yukarıdaki parçada numaralanmış cümlelerle ilgili olarak aşağıdaki yargılardan hangisi yanlıştır?", "a": "V. cümle birleşik bir cümledir.", "w": ["I. olumlu ve basittir.", "II. ad cümlesidir.", "III. devrik cümledir.", "IV. olumsuz bir cümledir."], "e": "V. cümle sıralıdır."}, {"id": "t11-4", "d": "t", "u": "Cümle", "q": "Çeviriye, yazarlığa hazırlık olsun diye başladım. Sonunda çevirinin de bir tür yaratıcılık olduğunu kavradım. Ancak yaratıcılığın, çeviri yapmak için yeterli olmadığını gördüm. Yaratıcılığın yanı sıra Türkçenin de çok iyi bilinmesi gerektiği düşüncesine vardım. Çünkü bir çevirmen, yabancı dili çok iyi bilse de, yapıtı sözcüğü sözcüğüne çevirse de Türkçenin havasını, suyunu, kokusunu bilmiyorsa yazarı dilimize nasıl buyur edebilir?<br><br>Bu parçaya göre çeviride başarılı olmanın koşullarından biri aşağıdakilerden hangisidir?", "a": "Türkçenin inceliklerini tanıma", "w": ["Yazma denemeleri yapma", "Çeviride sınırlamadan kaçınma", "Tıpatıp çevirinin sakıncasını bilme", "Uzun bir hazırlık dönemi yaşama"], "e": "Türkçeyi iyi bilmek gerekir."}, {"id": "t11-5", "d": "t", "u": "Cümle", "q": "(I)Fuat Köprülü çok iyi biliyor Türk edebiyatını. (II) Sadece çağdaş, kendi yaş grubunu değil. (III) Türk edebiyatının, Türkiye dışında kalanlarını da biliyordu. ( IV) Türk edebiyatının kültürünü bilenlerin çok sayıda olduğunu sanmıyorum. (V) Birçok araştırmacı belirli alanlarda yoğunlaşmıştı._<br><br>Yukarıdaki parçada numaralanmış cümlelerin hangisinde bir “zannetme” anlamı vardır?", "a": "IV", "w": ["I", "II", "III", "V"], "e": "Sanmıyorum: zan anlamı."}, {"id": "t11-6", "d": "t", "u": "Cümle", "q": "Her şeyden şüphe edeceksiniz; hiçbir hazır bilgiyi ________.<br><br>Yukarıdaki cümle aşağıdakilerden hangisiyle sürdürülemez?", "a": "şüpheyle karşılamayacaksınız.", "w": ["kabullenmeyeceksiniz.", "araştırmadan kabul etmeyeceksiniz.", "doğrudur diye hemen almayacaksınız.", "hemen kabul etmeyeceksiniz."], "e": "Cümleyle çelişir."}, {"id": "t11-7", "d": "t", "u": "Cümle", "q": "“İstanbul bizim başrol karakterlerimizden bir tanesidir; kendisi filmde layığıyla oynatılmıştır.”<br><br>Böyle diyen bir yönetmen aşağıdakilerden hangisini ifade etmek istemiştir?", "a": "Filmde İstanbul’un güzelliklerini yansıtan sahnelere geniş yer verilmiştir.", "w": ["Filmin kahramanı İstanbullu bir oyuncudur.", "Film, İstanbul Film Festivali’ne katılma amacıyla çekilmiştir.", "Filmde İstanbul’a göç eden bir ailenin yaşadıkları anlatılmıştır.", "Filmde İstanbul’un tarihi mekânlarında geçen olaylar konu edilmiştir."], "e": "İstanbul’a geniş yer verilmiş."}, {"id": "t11-8", "d": "t", "u": "Cümle", "q": "I. Yeni yıla girdiğimiz şu dakikalarda sokaklar bomboş görünüyor. II. Güneşli havanın tadını çıkaran çocuklar bir türlü içeri girmiyordu. III. Üniversite sınavına geçen yıl da girmiştim ama başarılı olamamıştım. IV. İpin ucunu kaçırdı yine, bir türlü konuya giremiyor. V. Yazılı sınavdan sonra bir de yetenek sınavına girecekmiş.<br><br>“Girmek” sözcüğü yukarıdaki cümlelerin hangi ikisinde aynı anlamda kullanılmıştır?", "a": "III ve V", "w": ["I ve II", "I ve IV", "II ve IV", "II ve V"], "e": "Sınava katılmak anlamı."}, {"id": "t11-9", "d": "t", "u": "Cümle", "q": "“Ne zaman annem aklıma düşse o vagondan evi hatırlıyorum, sisler arasında beliren bir masal gemisi gibi.”<br><br>Yukarıdaki cümle ile ilgili olarak aşağıdakilerden hangisi söylenemez?", "a": "Öge dizilişine göre kurallıdır.", "w": ["Yapısına göre şartlı birleşik cümledir.", "Yüklemine göre eylem cümlesidir.", "Temel cümlede edat öbeği vardır.", "Nesnesinde sıfat-fiil vardır."], "e": "Yüklem sonda değil, kurallı denemez."}, {"id": "t11-10", "d": "t", "u": "Cümle", "q": "“Vagonun çatısına çekilmiş iplere dolaşık ebruli, mavi kahkaha çiçekleri, cennet süpürgeleri, kadifeler, hatta teneke kutulara dikilmiş iki de karanfil vardı.”<br><br>Yukarıdaki cümleyle ilgili aşağıdakilerden hangisi doğrudur?", "a": "Basit cümle", "w": ["Sıralı cümle", "Ünlem cümlesi", "Eylem cümlesi", "Devrik cümle"], "e": "Tek yüklem: basit."}, {"id": "t11-11", "d": "t", "u": "Cümle", "q": "“Havalar serinleyince karanfilleri içeri alırdık.” cümlesiyle yapısı, yükleminin yeri ve türü yönünden aynı olan cümle aşağıdakilerden hangisidir?", "a": "Babam akşamları erkenden gelirdi.", "w": ["Biliyorsun, her yıl Antalya’ya giderdik.", "Böylece Ayten abla evlenmiş erkenden.", "Babası cephede kalan çocukları hatırlar, ağlardı.", "Abim çok yakışıklı adamdı."], "e": "Basit, kurallı, eylem cümlesi."}, {"id": "t12-1", "d": "t", "u": "Yazım", "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözün yazımı yanlıştır?<br><small>Altı çizili: A birkaçını, B pekçoğunu, C birçok, D her şey, E herkes</small>", "a": "Bu kitapların pekçoğunu okumuştuk.", "w": ["Testteki sorulardan birkaçını çözememişti.", "O gün birçok arkadaşla görüşmüştüm.", "Her şey istediğimiz biçimde düzenlenmişti.", "Salondaki herkes, sanki birbirini tanıyordu."], "e": "Pek çoğu ayrı yazılır."}, {"id": "t12-2", "d": "t", "u": "Yazım", "q": "Aşağıdaki cümlelerden hangisinde bir yazım yanlışı vardır?", "a": "Yalnız iki değil, üçte çok kolay bir soruydu.", "w": ["Bazı sınavlarda oldukça kolay sorular çıkabiliyor.", "Son sınavda da birçok soru kolayca çözülebilecek cinstendi.", "Bazı öğrenciler, soruların tümünü okumadan sınavın zor olduğunu iddia da edebiliyorlar.", "Öğrenci için çözebildiği soru basit, çözemediği de zor sorudur."], "e": "Üç de: bağlaç ayrılır."}, {"id": "t12-3", "d": "t", "u": "Yazım", "q": "Aşağıdaki cümlelerden hangisinde bir yazım yanlışı vardır?", "a": "Son olarak da sayfa 125'te ki soruları cevaplandırın.", "w": ["Bu kitaptaki bütün konulara çalışmalısınız.", "Testteki soruları çözmeden başka konuya geçmeyin.", "Konuyu her yönüyle anlayın ki daha sonra bir sorun yaşamayın.", "Cevapları, kitaplarınızın arkasındaki cevap kâğıdına işaretleyin."], "e": "125’teki bitişik yazılır."}, {"id": "t12-4", "d": "t", "u": "Yazım", "q": "Aşağıdaki dizelerin hangisinde bir yazım yanlışı vardır?", "a": "Uyanabilirmiyiz sanki böyle bir rüyadan?", "w": ["Yaşamanın en güzel noktasında durmuşuz.", "Bir huzur ahengine dalmış gönüllerimiz.", "İçimizdedir işte bu suyun serinliği.", "Asırlar kadar tatlı ve uzun bir andı."], "e": "Soru eki ayrılır: uyanabilir miyiz."}, {"id": "t12-5", "d": "t", "u": "Yazım", "q": "İlgi zamiri olan \"-ki\" ve sıfat yapan \"-ki\" bitişik yazılır. Bağlaç olan \"ki\" ayrı yazılır.<br><br>Buna göre aşağıdaki cümlelerin hangisinde \"ki\"nin yazımı ile ilgili bir yanlışlık yapılmıştır?", "a": "Karşıda ki mor çiçekli çalı kümesini gördü.", "w": ["Bizimkiler gün ışımadan uyandı.", "Avludaki şadırvanın suyu gür çıkıyordu.", "Öyle çok acıkmıştı ki midesi kazınıyordu.", "Azıcık ilerideki denizin sesi bile duyulmuyordu."], "e": "Karşıdaki bitişik yazılır."}, {"id": "t13-1", "d": "t", "u": "Noktalama", "q": "Gençlikte günler kısa, yıllar uzun ( ) yaşlılıkta da günler uzun ( ) yıllar kısadır ( )<br><br>Yukarıda parantezlerle belirtilen yerlere aşağıdakilerden hangisinde verilen noktalama işaretleri getirilmelidir?", "a": "(;) (,) (.)", "w": ["(,) (,) (.)", "(;) (:) (.)", "(,) (;) (.)", "(,) (.) (.)"], "e": "Sıralı cümleler noktalı virgülle ayrılır."}, {"id": "t13-2", "d": "t", "u": "Noktalama", "q": "Hayatta güç olan üç şey vardır ( ) bir sırrı saklamak ( ) bir yarayı unutmak ( ) boş zamanı kullanmak ( )<br><br>Yukarıda parantezlerle belirtilen yerlere aşağıdakilerden hangisinde verilen noktalama işaretleri getirilmelidir?", "a": "(:) (,) (,) (.)", "w": ["(:) (;) (,) (…)", "(;) (,) (,) (.)", "(.) (,) (,) (.)", "(.) (;) (;) (…)"], "e": "Açıklamadan önce iki nokta."}, {"id": "t13-3", "d": "t", "u": "Noktalama", "q": "Aşağıdaki cümlelerden hangisinin sonuna soru işareti getirilmez?", "a": "İzmir'e taşındığımızda ben kaç yaşındaydım, şimdi hatırlamıyorum", "w": ["Siz buraya ilk kez Halil Rıfkı ile mi geldiniz", "Bu saatte gidersek yer bulabilir miyiz, ne dersiniz", "Orada yer yoksa başka bir yere mi gidelim", "Bizim çok vaktimiz yok; raporun hazırlanması ne kadar sürer"], "e": "Sözde soruya işaret konmaz."}, {"id": "t13-4", "d": "t", "u": "Noktalama", "q": "Aşağıdaki cümlelerin hangisinde kesme (‘) işaretinin kullanımı yanlıştır?", "a": "Erzincan’lı bir arkadaşına yardım etmiş.", "w": ["Onlar da biz de bir daha Side’ye gitmedik.", "TRT’nin yeni vericisi bugün hizmete giriyor.", "Bize neden Antalya’nın haritasını göndermiş?", "Ankara’nın bu kesimine yazın su verilmiyor."], "e": "Yapım eki ayrılmaz: Erzincanlı."}, {"id": "t13-5", "d": "t", "u": "Noktalama", "q": "Düşünüyordum; oturan kimdi (I) Amcası mı (II) yoksa dayısı mıydı (III) Bana niye bu konuda hiçbir şey söylememişti (IV) Bu gizlilik nedendi (V)<br><br>Yukarıda, numaralanmış yerlerden hangisine farklı bir noktalama işareti getirilmelidir?", "a": "II", "w": ["I", "III", "IV", "V"], "e": "Amcası mı yoksa: virgül gerekir, diğerleri soru."}, {"id": "t2-1", "d": "t", "u": "Dil ve Kültür", "q": "Kültür, insanın doğada var olana karşın doğaya kattığı her şeydir. Ama bu durum kültürün yaratıcısı olan insanın tümüyle özgür olduğu anlamına gelmez. Kutuplarda ahşap ev yapılamayacağı gibi yağmurun çok yağdığı yerlerde de düz çatılı evler yapmak gereksizdir.<br><br>Bu parçada kültürün hangi özelliğinden söz edilmektedir?", "a": "Doğal koşullardan etkilendiğinden", "w": ["Toplumsal bir varlık olduğundan", "Toplumdan topluma değiştiğinden", "Evrensel bir olgu olduğundan", "Başka kültürlerle etkileşim hâlinde olduğundan"], "e": "İklim ve coğrafya kültürü biçimlendirir."}, {"id": "t2-2", "d": "t", "u": "Dil ve Kültür", "q": "Aşağıdakilerden hangisi dilin toplum hayatındaki yerini ve önemini göstermez?", "a": "Dilbilimin konusunu oluşturması", "w": ["Dilin, kültürel değerleri gelecek kuşaklara taşıması", "Dilin, edebi eserler aracılığıyla kültürü zenginleştirmesi", "Kültürün her türlü değerini yaşatması", "İnsanlar arasındaki anlaşmayı sağlaması"], "e": "Dilbilimin konusu olması toplum hayatındaki yerini göstermez."}, {"id": "t2-3", "d": "t", "u": "Dil ve Kültür", "q": "Bazı toplumlarda ölen kişinin etinin yenmesinin kişinin ölümsüzlüğü anlamına geldiği düşünülmüştür. Eti yiyen kişilerin de böylesi bir ölümsüzlüğe sahip olacağı bu toplumlarda savunulurken, pek çok toplum için böylesi bir davranış asla düşünülemez.<br><br>Buna göre kültürle ilgili olarak aşağıdakilerden hangisi söylenebilir?", "a": "Toplumdan topluma değişim gösterir.", "w": ["Aynı toplumda zamanla değişim gösterir.", "Kuşaktan kuşağa aktarılabilir özelliktedir.", "Farklı çevrelerde aynı kültürel özelliklere rastlanabilir.", "Kültürel unsurlar arasında etkileşim vardır."], "e": "Aynı davranış her toplumda farklı karşılanır."}, {"id": "t2-4", "d": "t", "u": "Dil ve Kültür", "q": "Dil ile kültür arasındaki münasebeti bilen bir kimse dili tek başına almaz. Zira dilde her kelimenin yazılış, ses, şekil ve manasını tayin eden tarih ve kültürdür. Yunus Emre’nin şiirlerinin dilini, yazıldığı devir ve çevreden ayrı ele alamazsınız. Zira o ağacın kökleri gelenek ile beraber, yetiştiği topraklara sımsıkı bağlıdır.<br><br>Bu parçada dilin hangi yönü vurgulanmak istenmiştir?", "a": "Dil ile kültürün birbirine bağlı olduğu", "w": ["Dilin temelinin çok eskilere dayandığı", "Her sanatçının toplumun kültürünü eserlerinde yansıttığı", "Dilin tarihi gelişmelere açık olduğu", "Dil sayesinde geniş bir bilgi birikiminin oluştuğu"], "e": "Parça dil-kültür bağını vurgular."}, {"id": "t2-5", "d": "t", "u": "Dil ve Kültür", "q": "I. Mimari II. Dünya görüşü III. Gelenek<br><br>Yukarıdakilerden hangisi ya da hangileri maddi kültüre örnektir?", "a": "Yalnız I", "w": ["I ve III", "II ve III", "I, II ve III", "Yalnız III"], "e": "Maddi kültür elle tutulur: mimari."}, {"id": "t2-6", "d": "t", "u": "Dil ve Kültür", "q": "Dil, kültürün en büyük aktarıcısıdır. II.Dil, geçmişle günümüz, günümüzle gelecek arasında köprüdür. III. Dil, kültürü; kültür de dili şekillendirir. IV. Kültür ve dil, kimliğin en önemli belirleyicisidir. V. Dil ve kültür, değişik milletleri birbirine bağlayan değerler bütünüdür.<br><br>Yukarıdaki cümlelerden hangisi dil ve kültürün özelliklerinden değildir?", "a": "V", "w": ["I", "II", "III", "IV"], "e": "Ders anahtarı: milletleri bağlamak dil-kültür özelliği sayılmaz."}, {"id": "t2-7", "d": "t", "u": "Dil ve Kültür", "q": "Tabular ve örtmece sözler, aşağıdaki durumlardan hangisinde ortaya çıkabilir?", "a": "Kültürler bazı kavramların konuşulmasına izin vermediklerinde", "w": ["Tarihî bakımdan önemli dönüm noktalarında", "Kültür değişmelerine bağlı olarak", "Kültürel farklılıklar nedeniyle ortaya çıkan iletişim aksamalarında", "Kültürel ögelerin sonraki nesillere taşınamaması durumunda"], "e": "Konuşulması yasak kavramlar örtmeceyle anlatılır."}, {"id": "t2-8", "d": "t", "u": "Dil ve Kültür", "q": "Dil ve toplum arasındaki ilişkiyle ilgili olarak, aşağıdakilerden hangisi söylenemez?", "a": "Toplumsal bir olgu olarak dil kullanımı, cinsiyetten bağımsızdır.\"", "w": ["Dil, bilişsel olduğu kadar toplumsal da olan bir olgudur.", "Toplumsal unsurların dil kullanımı üzerindeki etkilerini toplumdilbilim inceler.", "Toplumsal kimliklerimiz konuşmamızı etkileyebilir.\"", "Dillerde bireylerin eğitim, statü ve toplumsal rollerine, kültürel arka planlarına bağlı değişmeler doğaldır."], "e": "Dil kullanımı cinsiyetten de etkilenir."}, {"id": "t4-1", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Türkçe köken bakımından aşağıdaki dil ailelerinden hangisine girer?", "a": "Ural-Altay dil ailesi", "w": ["Bantu dil ailesi", "Ana-Altay dil ailesi", "Kafkas dil ailesi", "Hint-Avrupa dil ailesi"], "e": "Ders kitabına göre Ural-Altay."}, {"id": "t4-2", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdaki dil özelliklerinden hangisi Ural-Altay dillerinin benzerliklerinden biri değildir?", "a": "Cümle kuruluşunda özne sonda yer alır.", "w": ["Bu dillerde gramatik cinsiyet yoktur.", "Hepsi sondan eklemeli dillerdir.", "Soru eki mevcuttur.", "Sayı bildiren kelimelerden sonra çokluk eki kullanılmaz."], "e": "Bu dillerde özne sonda değil, genellikle baştadır."}, {"id": "t4-3", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdaki dillerden hangisi Ural-Altay dillerinden biri değildir?", "a": "Arapça", "w": ["Fince", "Moğolca", "Mançuca", "Tunguzca"], "e": "Arapça Hami-Sami ailesindendir."}, {"id": "t4-4", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdaki seçeneklerin hangisi aynı dil ailesinde yer alır?", "a": "Bulgarca- İtalyanca", "w": ["Gürcüce-İspanyolca", "Japonca- Çince", "Fince-İngilizce", "Türkçe-Macarca"], "e": "Bulgarca ve İtalyanca Hint-Avrupa dilidir."}, {"id": "t4-5", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Mustafa Kemal Atatürk’ün Dil Devrimini yapma nedenleri arasında aşağıdakilerden hangisi gösterilemez?", "a": "Türk kültürü ile Avrupa kültürü arasındaki farkı kapatmak.", "w": ["Milli his ile dil arasında bir bağ kurabilmek.", "Yazı dili ile konuşma dili arasındaki açıklığı kapatmak.", "Türk dilini millileştirmek.", "Türkçeyi Osmanlıcanın pürüzlerinden temizlemek"], "e": "Amaç Avrupa kültürüyle farkı kapatmak değildir."}, {"id": "t4-6", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "-Türk adının geçtiği ilk metindir. -Türkçenin yazılı en eski metinleri kabul edilir. -Türkçenin en eski yazılı nutuk örneğidir.<br><br>Bu özellikler aşağıdaki eserlerden hangisine ait olabilir?", "a": "Orhun Abideleri", "w": ["Yenisey Yazıtları", "Taryat Yazıtı", "Karabalsagun Yazıtı", "Şine Usu Yazıtı"], "e": "Orhun Abideleri ilk nutuk örneğidir."}, {"id": "t4-7", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Türkçe, aşağıdaki dil kollarından hangisine bağlıdır?", "a": "Altay dilleri kolu", "w": ["Ural dilleri kolu", "Hint dilleri kolu", "Tibet dilleri kolu", "Hami dilleri kolu"], "e": "Türkçe Altay koluna bağlıdır."}, {"id": "t4-8", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Türklerin en uzun süreli kullandıkları alfabe aşağıdakilerden hangisidir?", "a": "Arap Alfabesi", "w": ["Latin Alfabesi", "Grek Alfabesi", "Kiril alfabesi", "Köktürk Alfabesi"], "e": "En uzun kullanılan Arap alfabesidir."}, {"id": "t4-9", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdakilerden hangisi Orhun Kitabelerinin tarihi açıdan önemini belirten özelliklerden birisi değildir?", "a": "Hun tarihi ile ilgili bilgiler içermesi", "w": ["Türk adının geçtiği ilk yazılı belge olması", "Göktürk alfabesi ile yazılmış olması", "Siyasi bir beyanname olması", "VII. yüzyılda yazılmış olması"], "e": "Yazıtlar Hun değil Göktürk tarihini anlatır."}, {"id": "t4-10", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdaki seçeneklerin hangisi aynı dil ailesinde yer almaz?", "a": "Ermenice-Arapça", "w": ["Hintçe-Farsça", "Romence-İngilizce", "İbranice-Aramca", "Gürcüce-Çeçence"], "e": "Ermenice Hint-Avrupa, Arapça Sami dilidir."}, {"id": "t4-11", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Muhakemetü’l-Lügateyn’in yazarı aşağıdakilerden hangisidir?", "a": "Ali Şir Nevâyî", "w": ["Kaşgarlı Mahmut", "Edip Ahmet Yükneki", "Sekkâkî", "Lütfî"], "e": "Ali Şir Nevâyî Türkçeyi Farsçayla karşılaştırır."}, {"id": "t4-12", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Aşağıdakilerden hangisi Yeni Lisan Hareketinin temel prensiplerinden biri değildir?", "a": "Öteki Türk lehçelerinden kelime almak", "w": ["Yazı dilini konuşma diline yaklaştırmak", "Dilimizdeki Arapça ve Farsça gramer kurallarını kullanmamak", "Tamlamaları, Türkçe kurallara göre yapmak", "Yabancı kelimeleri Türkçedeki söylenişiyle yazmak"], "e": "Yeni Lisan diğer lehçelerden sözcük almayı reddeder."}, {"id": "t4-13", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Yusuf Has Hacip tarafından manzum olarak yazılan eser; aklı, insanı, devleti ve adaleti temsil eden sembolik dört kişinin konuşturulması şeklinde oluşturulmuştur. Söz edilen eser aşağıdakilerden hangisidir?", "a": "Kutadgu Bilig", "w": ["Atabetü’l Hakâyık", "Nehcü’l Ferâdis", "Divan-ı Hikmet", "Divanü Lugati’t-Türk"], "e": "Dört sembolik kişi Kutadgu Bilig’dedir."}, {"id": "t4-14", "d": "t", "u": "Dil Aileleri ve Tarih", "q": "Kaşgarlı Mahmud tarafından yazılan eser Türk dilinin bilinen ilk sözlüğüdür. Eser Arap sözlükçülük geleneğine uygun olarak hazırlanmıştır. Halk edebiyatına ait ilk örnekler bu eserle onun tarafından derlenmiştir. Kaşgarlı’nın kelimeleri açıklarken verdiği örnekler hem Türklerin o zamanki yaşam tarzları hakkında hem de Türkçenin cümle yapısı konusunda bize önemli bir kaynaktır.<br><br>Sözü edilen eser aşağıdakilerden hangisidir?", "a": "Divanü Lugati’t-Türk", "w": ["Divan-ı Hikmet", "Nehcü’l Ferâdis", "Atabetü’l Hakâyık", "Kutadgu Bilig"], "e": "İlk Türkçe sözlük."}, {"id": "t6-1", "d": "t", "u": "Dil Bilgisi", "q": "Yukarıda tanımları verilen dilbilimsel terimler aşağıdakilerden hangisinde doğru sıralanmıştır?", "a": "Şive-ağız-lehçe", "w": ["Ağız-şive-lehçe", "Şive-lehçe-ağız", "Lehçe-şive-ağız", "Ağız-lehçe-şive"], "e": "Şive yakın, ağız söyleyiş, lehçe en eski ayrılıktır."}, {"id": "t6-2", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki bilgilerden hangisi yanlıştır?", "a": "İnsanların hangi dili öğreneceği genlerinde kodlanmıştır.", "w": ["İnsanoğlu yüzyıllar içerisinde gelişimini dile borçludur.", "Dil ve kültür etkileşim içindedir.", "Dili yok olan milletler çoğunlukla varlık sahnesinden silinir.", "İletişim bakımından en gelişmiş sistem dildir."], "e": "Dil genlerle değil toplumda öğrenilir."}, {"id": "t6-3", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki bilgilerden hangisi yanlıştır?", "a": "Bilimin gelişmesi için dile ihtiyaç yoktur.", "w": ["Dil milleti millet yapan değerlerin başında gelir.", "Dil olmasaydı toplumlar oluşamazdı.", "Dil insanlar arasındaki en gelişmiş iletişim aracıdır.", "Dil toplumların kültürünü yansıtır."], "e": "Bilim dil olmadan gelişemez."}, {"id": "t6-4", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki bilgilerden hangisi yanlıştır?", "a": "Türkçede bir hecede iki ünlü “ei, au” gibi yan yana bulunabilir.", "w": ["\"/c/ğ/l/m/n/r/v/z/\" ünsüzleri Türkçe kelimelerin başında bulunmaz.", "İstisnası olmakla birlikte, Türkçe kökenli kelimelerin köklerinde aynı iki ünsüz bulunmaz.", "Türkçe kökenli kelimelerde /ğ/ ünsüzü kelime sonunda kullanılacaksa sadece tek heceli kelimelerin sonunda kullanılabilir.", "Türkçe kökenli kelimelerin başında ve sonunda üç ünlü yoktur."], "e": "Türkçede bir hecede iki ünlü bulunmaz."}, {"id": "t6-5", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki ifadelerden hangisi yanlıştır?", "a": "İnsanın hangi dili öğreneceği doğmadan önce bellidir.", "w": ["Toplum olmadan dil olmaz.", "Dil ancak bir toplum içerisinde öğrenilir.", "Topluma uyum dil aracılığıyla olur.", "Cümlelerin değişik edalarla kazandıkları anlamları içinde bulunduğumuz toplumdan öğreniriz."], "e": "Ana dili doğuştan belli değildir."}, {"id": "t6-6", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki kelimelerden hangisi kalın-yuvarlak ünlülerden oluşmaktadır?", "a": "okul", "w": ["dolap", "bina", "kitap", "defter"], "e": "o ve u kalın-yuvarlaktır."}, {"id": "t6-7", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki kelimelerden hangisi sert ünsüzlerden oluşmaktadır?", "a": "peçete", "w": ["kâğıt", "gardırop", "defter", "mendil"], "e": "p, ç, t sert ünsüzdür."}, {"id": "t6-8", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki kelimelerden hangisi Türkçe kökenlidir?", "a": "baş", "w": ["menfaat", "şampuan", "kubbe", "plan"], "e": "Baş Türkçe kökenlidir."}, {"id": "t6-9", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki kelimelerden hangisi Türkçe kökenlidir?", "a": "ana", "w": ["kubbe", "aktör", "jandarma", "arkeolog"], "e": "Ana Türkçe kökenlidir."}, {"id": "t6-10", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki kelimelerden hangisi yuvarlak, ince ünlülerden oluşur?", "a": "öykü", "w": ["odun", "ümit", "ağız", "elbise"], "e": "ö ve ü ince-yuvarlaktır."}, {"id": "t6-11", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdaki seçeneklerin hangisinde köken ve yapı bakımından Türkçenin içinde bulunduğu dil grupları doğru olarak verilmiştir?", "a": "Ural-Altay Dil Grubu-Eklemeli (Bitişken) Diller", "w": ["Ural-Altay Dil Grubu- Tek Heceli (Yalınlayan) Diller", "Hint-Avrupa Dil Ailesi- Çekimli (Bükümlü) Diller", "Hami-Sami Dil Ailesi- Eklemeli (Bitişken) Diller", "Hami-Sami Dil Ailesi- Çekimli (Bükümlü) Diller"], "e": "Türkçe Ural-Altay, eklemeli dildir."}, {"id": "t6-12", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi büyük ünlü uyumuna uymamaktadır?", "a": "Bilgisayar", "w": ["Masa", "Laboratuvar", "Süpürge", "Motor"], "e": "⚠️ Anahtar A; Laboratuvar ve Motor da uyuma uymaz."}, {"id": "t6-13", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi dil bilgisinin bölümlerinden biri değildir?", "a": "Sanat bilgisi", "w": ["Ses bilgisi", "Şekil bilgisi", "Köken bilgisi", "Anlam bilgisi"], "e": "Sanat bilgisi dil bilgisi bölümü değildir."}, {"id": "t6-14", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi dilin değişmesine sebep olan unsurlardan biri değildir?", "a": "Aile içi sıkıntılar", "w": ["Savaş ve istilalar", "Politik değişmeler", "Din değiştirmeler", "Ekonomik ilerlemeler"], "e": "Aile içi sıkıntı dili değiştirmez."}, {"id": "t6-15", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi dilin özelliklerinden değildir?", "a": "Dil değişmeyen bir varlıktır.", "w": ["Dil doğal bir varlıktır.", "Dil Öğrenilen ve edinilen bir yetenektir.", "Dil tarihsel ve süreklidir.", "Dil toplumsaldır."], "e": "Dil canlıdır, değişir."}, {"id": "t6-16", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi eklemeli dil değildir?", "a": "Çince", "w": ["Türkçe", "Japonca", "Fince", "Macarca"], "e": "Çince tek hecelidir."}, {"id": "t6-17", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Eski Türkçe dönemine dâhildir?", "a": "Uygur Türkçesi", "w": ["Azeri Türkçesi", "Kumuk Türkçesi", "Nogay Türkçesi", "Çuvaş Türkçesi"], "e": "Eski Türkçe: Göktürk ve Uygur."}, {"id": "t6-18", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Güney-Batı (Oğuz) Türkçesinin bugünkü şivelerinden değildir?", "a": "Yakut Türkçesi", "w": ["Türkiye Türkçesi", "Azerî Türkçesi", "Gagavuz Türkçesi", "Türkmen Türkçesi"], "e": "Yakutça Oğuz şivesi değil, lehçedir."}, {"id": "t6-19", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Karahanlı Türkçesi dönemi eserlerinden değildir?", "a": "Hüsrev ü Şirin", "w": ["Kutadgu Bilig", "Divanü Lugati’t-Türk", "Atabetü’l Hakayık", "Satır Arası Kur’an Tercümeleri"], "e": "Hüsrev ü Şirin Karahanlı eseri değildir."}, {"id": "t6-20", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi köken bakımından Hami-Sami dil ailesinden değildir?", "a": "Dağıstan Dilleri", "w": ["Sami Dilleri", "Kuşî Dilleri", "Berberî Dilleri", "Eski Mısır Dili"], "e": "Dağıstan dilleri Kafkas ailesindendir."}, {"id": "t6-21", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi kültürün özelliklerinden biri değildir?", "a": "Kültür değiştirilemez.", "w": ["Her toplumun kendine özgü kültürü vardır.", "Zaman içerisinde değişebilir.", "Kurallar sistemidir.", "Kültür ögeleri arasında bir ahenk mevcuttur."], "e": "Kültür zamanla değişir."}, {"id": "t6-22", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Türkçe bir kelimedir?", "a": "Yaşam", "w": ["Grup", "Cüzdan", "Motor", "Jurnal"], "e": "Yaşam Türkçe kökenlidir."}, {"id": "t6-23", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Türkçenin şivelerine örnek olarak verilebilir?", "a": "Özbekçe", "w": ["Yakutça", "Trabzon", "Çuvaşça", "Antakya"], "e": "Özbekçe şivedir."}, {"id": "t6-24", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Türklerin kullandığı ikinci alfabedir?", "a": "Uygur", "w": ["Kiril", "Latin", "Göktürk", "Arap"], "e": "İkinci alfabe Uygur’dur."}, {"id": "t6-25", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Türklerin kullandığı ilk alfabedir?", "a": "Göktürk", "w": ["Uygur", "Kiril", "Latin", "Arap"], "e": "İlk alfabe Göktürk’tür."}, {"id": "t6-26", "d": "t", "u": "Dil Bilgisi", "q": "Aşağıdakilerden hangisi Türklerin kullandığı milli alfabedir?", "a": "Uygur alfabesi", "w": ["Arap alfabesi", "Kiril alfabesi", "Latin alfabesi", "Fenike alfabesi"], "e": "Ders anahtarında millî alfabe Uygur’dur."}, {"id": "t7-1", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisi Uygur Türkçesi eserlerinden değildir?", "a": "Muhabbetname", "w": ["Altun Yaruk", "Sekiz Yükmek", "Irk Bitig", "Kalyanamkara ve Papamkara Hikayesi"], "e": "Muhabbetname Harezmî’nin eseridir."}, {"id": "t7-2", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisi yapı bakımından Türkçenin de içinde bulunduğu dil grubunda yer almaz?", "a": "Almanca", "w": ["Moğolca", "Mançuca", "Tunguzca", "Korece"], "e": "Almanca çekimli dildir."}, {"id": "t7-3", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisi yazı dilinin özelliklerinden biri değildir?", "a": "Bütünlük amaçlanmaz.", "w": ["Ön hazırlık gerektirir.", "Sağlam bir dil örgüsü vardır.", "Yoğunluk gerektirir.", "İlgi çekmelidir."], "e": "Yazı dilinde bütünlük amaçlanır."}, {"id": "t7-4", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisi, Batı Türkçesinin çağdaş dönemi içinde yer almaz?", "a": "Özbek Türkçesi", "w": ["Türkiye Türkçesi", "Azeri Türkçesi", "Gagavuz Türkçesi", "Türkmen Türkçesi"], "e": "Özbekçe Doğu Türkçesindendir."}, {"id": "t7-5", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisinde bir bilgi yanlışı vardır?", "a": "Osmanlı Türkçesi, Batı Türkçesinin tek koludur.", "w": ["Osmanlı Türkçesi, 15.yy. ile 20.yy. arasındaki dönemdir.", "Osmanlı Türkçesinden sonra Türkiye Türkçesi başlamaktadır.", "Şikâyetname, Hüsn ü Aşk, Seyahatname gibi eserler Osmanlı Türkçesi dönemi içinde verilmiştir.", "Osmanlı Türkçesi döneminde dilimize çok sayıda Arapça ve Farsça sözcük girmiştir."], "e": "Batı Türkçesinin tek kolu değildir."}, {"id": "t7-6", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisinde sadece düz ünlüler yer almaktadır?", "a": "Kayıkçı", "w": ["Şömine", "Kütüphane", "Hürriyet", "Monoton"], "e": "a ve ı düz ünlüdür."}, {"id": "t7-7", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisinde Türklerin kullandığı alfabeler sırasıyla doğru verilmiştir?", "a": "Göktürk-Uygur-Arap-Kiril-Latin", "w": ["Uygur-Göktürk-Arap-Kiril-Latin", "Kiril-Göktürk-Uygur-Arap-Latin", "Arap-Kiril-Göktürk-Uygur-Latin", "Göktürk-Kiril-Uygur-Arap-Latin"], "e": "Göktürk, Uygur, Arap, Kiril, Latin."}, {"id": "t7-8", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerden hangisinde yalnızca düz ünlüler yer almaktadır?", "a": "Kitapçılık", "w": ["Yurttaşlık", "Suçluluk", "Köşeler", "Sorgulama"], "e": "i, a, ı düz ünlüdür."}, {"id": "t7-9", "d": "t", "u": "Türk Dili Tarihi", "q": "Aşağıdakilerin hangisinde düz ünlüler doğru olarak verilmiştir?", "a": "a, e, ı, i", "w": ["a, e, o, ö", "ı, i, u, ü", "o, ö, u, ü", "a, e, u, ü"], "e": "Düz ünlüler a, e, ı, i."}, {"id": "t7-10", "d": "t", "u": "Türk Dili Tarihi", "q": "Atabetü'l Hakayık ve Kutadgu Bilig adlı eserler hangi alfabeyle kaleme alınmıştır?", "a": "Uygur Alfabesi", "w": ["Arap Alfabesi", "Kiril Alfabesi", "Göktürk Alfabesi", "Latin Alfabesi"], "e": "⚠️ Anahtar Uygur; nüshaları Arap harfli de vardır, hocanın notuna bak."}, {"id": "t7-11", "d": "t", "u": "Türk Dili Tarihi", "q": "Bir dilin ses, şekil ve kelime yönünden büyük ayrılıklar gösteren, en eskiden ayrılmış kolu aşağıdakilerden hangisidir?", "a": "Lehçe", "w": ["Şive", "Ağız", "Lisan", "Kültür dili"], "e": "Lehçe en eski ve büyük ayrılıktır."}, {"id": "t7-12", "d": "t", "u": "Türk Dili Tarihi", "q": "Bir ülkede konuşulan ... herhangi biri, değişik sebeplerde yaygınlaşarak o ülkenin ortak dili olur ve o ülkedeki ... dili hâline gelir.<br><br>bu cümlede boş bırakılan yerlere aşağıdakilerden hangisi gelmelidir?", "a": "ağızlardan-yazı", "w": ["yazı-şivelerden", "dillerden-ağız", "yazılardan-konuşma", "seslerden-konuşma"], "e": "Bir ağız yazı dili olur."}, {"id": "t7-13", "d": "t", "u": "Türk Dili Tarihi", "q": "Codex Cumanicus aşağıdaki dönemlerden hangisine ait bir eserdir?", "a": "Kuzey-Kıpçak Türkçesi", "w": ["Doğu Türkçesi", "Osmanlı Türkçesi", "Eski Anadolu Türkçesi", "Türkiye Türkçesi"], "e": "Kuzey-Kıpçak eseridir."}, {"id": "t7-14", "d": "t", "u": "Türk Dili Tarihi", "q": "Dil bilgisinin kelimelerin anlamını inceleyen bölümü aşağıdakilerden hangisidir?", "a": "Anlam bilgisi (semantik)", "w": ["Fonetik (ses bilgisi)", "Köken bilgisi (etimoloji)", "Şekil bilgisi (morfoloji)", "Cümle bilgisi (sentaks)"], "e": "Anlamı semantik inceler."}, {"id": "t7-15", "d": "t", "u": "Türk Dili Tarihi", "q": "Dil bilgisinin kelimelerin kök ve eklerinin yapısını ve fonksiyonunu inceleyen bölümü aşağıdakilerden hangisidir?", "a": "Şekil bilgisi (morfoloji)", "w": ["Fonetik (ses bilgisi)", "Köken bilgisi (etimoloji)", "Anlam bilgisi (semantik)", "Cümle bilgisi (sentaks)"], "e": "Kök ve ekleri morfoloji inceler."}, {"id": "t7-16", "d": "t", "u": "Türk Dili Tarihi", "q": "Dil ve kültürle ilgili aşağıdakilerden hangisi yanlıştır?", "a": "İnsanın dili üzerinde bir etkisi yoktur, dil tamamen kendi kendine şekillenir.", "w": ["Dil, insan yaşamını anlamlandıran ve onu sosyal bir varlık olmasını sağlayan biricik araçtır.", "Bir toplumun yaşadığı coğrafya ve dili arasında doğrudan bir bağlantı vardır.", "Dil ve kültür birbirini besleyen, şekillendiren, tamamlayan bir ilişki içindedir.", "Dünyadaki en ilkel toplumların dilinden ve kültüründen söz etmek mümkündür."], "e": "İnsan dili etkiler."}, {"id": "t7-17", "d": "t", "u": "Türk Dili Tarihi", "q": "Dil-kültür ilişkisi için aşağıdakilerden hangisi söylenemez?", "a": "Dildeki kelime sayısı ve çeşitliliği ile kültürün ilişkisi yoktur.", "w": ["Dil, kültürün taşıyıcısıdır.", "Kültür, dilin basleyicisi ve koruyucusudur.", "Bir toplumun kültürüne bakarak dili hakkında çıkarımlarda bulunabiliriz.", "Kültür ve dil, millî kimliğin oluşmasında etkilidir."], "e": "Sözcük çeşitliliği kültürle ilgilidir."}, {"id": "t7-18", "d": "t", "u": "Türk Dili Tarihi", "q": "Dildeki seslerin doğadaki seslerin yansımasından olduğunu savunan görüşün adı nedir?", "a": "Yansıma Teorisi", "w": ["Her Şeyin Teorisi", "Güneş-Dil Teorisi", "Ünlem Teorisi", "Doğa Teorisi"], "e": "Yansıma teorisi doğa seslerine dayanır."}, {"id": "t7-19", "d": "t", "u": "Türk Dili Tarihi", "q": "Eski Türkçe devresinde hangi alfabeler ile eserler verilmiştir?", "a": "Göktürk alfabesi-Uygur alfabesi", "w": ["Arap alfabesi-Uygur alfabesi", "Arap alfabesi-Göktürk alfabesi", "Arap alfabesi-Lâtin alfabesi", "Kiril alfabesi-Göktürk alfabesi"], "e": "Göktürk ve Uygur alfabeleri."}, {"id": "t7-20", "d": "t", "u": "Türk Dili Tarihi", "q": "Eski Türkçe dönemi ile ilgili olarak aşağıdakilerden hangisi söylenemez?", "a": "Bu dönemde, yabancı dillerin Türkçeye etkisi fazladır.", "w": ["Köktürk, Uygur ve Karahanlı Türkçesi dönemlerini de içine almaktadır.", "Türkçenin bilinen ilk yazılı ürünlerini bu dönemde verilmiştir.", "Türkçenin metinlerle takip edilebilen ilk dönemidir.", "VI-XIII. yy. arasını kapsamaktadır."], "e": "Yabancı etki bu dönemde azdır."}, {"id": "t7-21", "d": "t", "u": "Türk Dili Tarihi", "q": "İlk Türk-İslam yazılı edebi eserlerini kim vermiştir?", "a": "Karahanlılar", "w": ["Göktürkler", "Uygurlar", "Özbekler", "Kazaklar"], "e": "İlk İslami eserler Karahanlılarındır."}, {"id": "t7-22", "d": "t", "u": "Türk Dili Tarihi", "q": "Türk yazı dilinin ilk eseri aşağıdakilerden hangisidir?", "a": "Orhun Yazıtları", "w": ["Atabetü’l Hakayık", "Muhakemetü’l Lugateyn", "Nehcü’l Feradis", "Irk Bitig"], "e": "Orhun Yazıtları."}, {"id": "t7-23", "d": "t", "u": "Türk Dili Tarihi", "q": "Türkçe kökenli kelimelerin kökünde aynı iki ünsüz yan yana bulunmaz fakat bazı kelimelerde bu kuralın istisnası görülebilir.<br><br>Aşağıdaki sözcüklerden hangisi bu istisnaya bir örnektir?", "a": "Anne", "w": ["Hürriyet", "Millet", "Zerre", "Dükkân"], "e": "Anne aslında ana’dır."}, {"id": "t7-24", "d": "t", "u": "Türk Dili Tarihi", "q": "Ülkemizde kullanılan yazı dili aşağıdaki ağızlardan hangisi esas alınarak oluşturulmuştur?", "a": "İstanbul ağzı", "w": ["Iğdır ağzı", "Ankara ağzı", "İzmir ağzı", "Balıkesir ağzı"], "e": "Yazı dili İstanbul ağzına dayanır."}, {"id": "t7-25", "d": "t", "u": "Türk Dili Tarihi", "q": "“Her dilin tarihinde kimi gelişim aşamaları ve evreleri görülür. Kimi sözcüklerin yerini yeni sözcükler alır. Bu, toplumun kültürel değişiminin dil üzerindeki doğal etkisidir.”<br><br>Bu yargı, aşağıdaki dile ait özelliklerden hangisiyle açıklanır?", "a": "Canlı bir varlık olması", "w": ["Toplumsal bir kurum olması", "Ortak anlaşma aracı olması", "Ulusal bir kurum olması", "Bir işaretler sistemi olması"], "e": "Değişim dilin canlı olduğunu gösterir."}, {"id": "t8-1", "d": "t", "u": "Ses Olayları", "q": "Bu acı öyle ki insanı olgunlaştırıyor. Sabır gücünü artırıyor. Şükretmeyi sağlıyor, gönlü genişletiyor. Öyle genişliyor ki gönül, aşkın gücü acıyı yeniyor.<br><br>Yukarıdaki parçada aşağıdaki ses olaylarından hangisi yoktur?", "a": "Ulama", "w": ["Ünlü düşmesi", "Ünsüz sertleşmesi", "Ünlü daralması", "Ünsüz yumuşaması"], "e": "⚠️ Anahtar C; parçada ulama var gibi görünüyor, B daha uygun olabilir. Hocaya sor."}, {"id": "t8-2", "d": "t", "u": "Ses Olayları", "q": "Aşağıdaki kelimelerden hangisi küçük ünlü uyumuna uymaz?", "a": "kavun", "w": ["öğretici", "karanlık", "sevgili", "örtülü"], "e": "Kavun: a’dan sonra u gelmez."}, {"id": "t8-3", "d": "t", "u": "Ses Olayları", "q": "Sonunda süreksiz sert ünsüzlerden ( p, ç, t, k) biri bulunan sözcük, ünlü ile başlayan bir ek aldığında sondaki sert ses yumuşar.<br><br>Aşağıdaki sözcüklerden hangisi bu kurala uymaz?", "a": "Koç", "w": ["Araç", "Tabak", "Söğüt", "Dolap"], "e": "Koç yumuşamaz: koçu."}, {"id": "t8-4", "d": "t", "u": "Ses Olayları", "q": "Türkçe asıllı kelimelerin köklerinde aynı iki ünsüz yan yana bulunmaz. Ancak bazı sözcükler bu kurala ters düşer. Bu kelimeler sonradan bu şekle gelmişlerdir. İlk yapılarında ikiz ünsüz yoktur.<br><br>Aşağıdaki sözcüklerden hangisi bu istisnaya bir örnektir?", "a": "Elli", "w": ["Bakkal", "Millet", "Dükkân", "Kubbe"], "e": "Elli aslında elig’dir."}, {"id": "t8-5", "d": "t", "u": "Ses Olayları", "q": "Türkçe ile ilgili aşağıda verilen bilgilerden hangisi yanlıştır?", "a": "Türkçe kelimelerde t sesi yalnızca yabancı dillerden giren kelimelerde bulunur.", "w": ["Türkçe asıllı kelimelerin köklerinde aynı iki ünsüz yan yana bulunmaz.", "Türkçe kelimelerde f sesi bulunmaz.", "Türkçede her ünsüz tek harfle gösterilir.", "Türkçede iki ünlü yan yana bulunmaz."], "e": "t sesi Türkçe sözcüklerde de vardır."}, {"id": "t8-6", "d": "t", "u": "Ses Olayları", "q": "Türkçenin ses özellikleri dikkate alındığında, aşağıdakilerden hangisi yabancı kökenli bir sözcüktür?", "a": "Şiir", "w": ["Öğretmen", "Su", "Işık", "Bilgi"], "e": "Yan yana iki ünlü yabancılık belirtisidir."}, {"id": "t8-7", "d": "t", "u": "Ses Olayları", "q": "Aşağıdaki seçeneklerin hangisinde yalnızca düz ünlülerin bulunduğu bir sözcük vardır?", "a": "Nihayet", "w": ["Mitoloji", "Çipura", "Manto", "Kupa"], "e": "i, a, e düz ünlüdür."}, {"id": "t8-8", "d": "t", "u": "Ses Olayları", "q": "Aşağıdaki sözcüklerden hangisinde bir ‘ünlü daralması’ vardır?", "a": "Bilmiyor.", "w": ["Yapmadı.", "Gülecek.", "Sen misin?", "Alır."], "e": "Bil-me-yor → bilmiyor."}, {"id": "t8-9", "d": "t", "u": "Ses Olayları", "q": "‘kavuşak > kavşak’ örneğindekine benzer ses olayı aşağıdaki seçeneklerden hangisinde vardır?", "a": "Yanlış", "w": ["Urumeli", "İstasyon", "Grev", "Şükür"], "e": "Yanılış → yanlış."}, {"id": "t8-10", "d": "t", "u": "Ses Olayları", "q": "Aşağıdaki kelimelerin hangisinde dudak uyumu (düzlük-yuvarlaklık uyumu) bulunmaz?", "a": "balon", "w": ["yüklemek", "çıtırdamak", "çiçek", "börekçi"], "e": "Balon: a’dan sonra o gelmez."}, {"id": "t8-11", "d": "t", "u": "Ses Olayları", "q": "Aşağıdaki kelimelerden hangisi göçüşme ses olayı bulunmamaktadır?", "a": "sarımsak", "w": ["kiprik", "eşki", "körpü", "çölmek"], "e": "Ders anahtarında sarımsakta göçüşme yoktur."}, {"id": "t9-1", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Aşağıdakilerden hangisi dilekçe ile ilgili yanlış bir bilgidir?", "a": "Yazma nedeni ayrıntılı anlatılır.", "w": ["Adres sol alt köşeye yazılır.", "Beyaz ve çizgisiz bir kâğıda yazılır.", "Kısaltma yapılmadan kurum adı yazılır.", "Tarih sağ alt veya sağ üst köşede belirtilir."], "e": "Neden kısa ve öz yazılır."}, {"id": "t9-2", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Aşağıdakilerden hangisi dilekçe yazımında dikkat edilmesi gereken kurallardan biri değildir?", "a": "Tarih sol üst köşeye isim ve soy isim sağ alt köşeye yazılır.", "w": ["Dilekçenin verileceği makamın adı ve yeri kâğıdın üst kısmı ortalanarak yazılır.", "Makam ve yer adını oluşturan kelimelerin tamamı ya da ilk harfleri büyük yazılır.", "Sol alt köşeye dilekçeyi verenin açık adresi yazılır.", "Dilekçe, ‘‘Gereğini arz ederim’’ ifadesiyle tamamlanır."], "e": "Tarih sol üste yazılmaz."}, {"id": "t9-3", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Aşağıdakilerden hangisi ağızların (diyalekt) özelliklerinden biri değildir?", "a": "Yazılı gelenekleri vardır.", "w": ["Resmî ortamlarda kullanımı genellikle tercih edilmez.", "Okullarda öğretilmez.", "İletişim alanı sınırlıdır.", "Üst sistem durumundaki bir standart dile bağlıdır."], "e": "Ağızların yazılı geleneği yoktur."}, {"id": "t9-4", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Atalarımızın uzun denemelere dayanan yargılarını genel kural, bilgece düşünce ya da öğüt olarak düstur haline getiren ve kalıplaşmış biçimleri bulunan, herkesçe benimsenmiş özlü sözlere……………………. denir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?", "a": "Atasözü", "w": ["Deyim", "Argo", "Ağız", "Terim"], "e": "Atasözü öğüt verir."}, {"id": "t9-5", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Aşağıdaki atasözlerinden hangisi diğerlerinden farklı bir kural ve düsturu anlatmaktadır?", "a": "Bir fincan kahvenin kırk yıl hatırı var.", "w": ["Emek olmadan yemek olmaz.", "İşleyen demir ışıldar.", "Lafla peynir gemisi yürümez.", "Taşıma su ile değirmen dönmez."], "e": "Diğerleri emek, bu söz vefa anlatır."}, {"id": "t9-6", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Ayağın taşa değmesin, su gibi aziz olasın, el öpenlerin çok olsun, Allah muradını versin.” gibi ifadeler aşağıdakilerden hangisine bir örnektir?", "a": "Dua-beddua", "w": ["Atasözü", "Deyim", "Argo", "Kalıp söz"], "e": "İyi dilek sözleri duadır."}, {"id": "t9-7", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Bir terimi kaynak dilden erek dile yazılışını, yapısını ve/veya fonolojisini muhafaza ederek aktarmaya ………………….. denir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?", "a": "Ödünçleme", "w": ["Atasözü", "Kalıp söz", "Terim", "Argo ……………….."], "e": "Ödünçleme: yabancı sözü aktarma."}, {"id": "t9-8", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "kısa ve kalıp sözlerden oluşmakla birlikte, konuşmayı süsleyici, duyguları belirtici ve anlatımı güçlendirici ifadelerden oluşur. Genellikle isteği belirten bir kelime ile tamamlanır ve bunun sonucunda duygular daha etkili bir biçimde belirtilir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?", "a": "Alkış", "w": ["Atasözü", "Deyim", "Kargış", "Argo"], "e": "Alkış iyi dilek sözüdür."}, {"id": "t9-9", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Aşağıdakilerden hangisi deyimlerin özelliklerinden biri değildir?", "a": "Bir deyimi oluşturan sözcüklerin yerleri değişebilir.", "w": ["Genellikle gerçek anlamından ayrı bir anlam belirtir.", "Kalıplaşmış kelime öbekleridir.", "Kısa ve özlü ifade araçlarıdır.", "Anlam açısından bir bütün olarak değerlendirilmelidir."], "e": "Deyimde sözcük yeri değişmez."}, {"id": "t9-10", "d": "t", "u": "Dilekçe ve Söz Türleri", "q": "Toplumda belli bir sosyal sınıfa mensup olanların, daha çok toplum dışı olarak algılanan ve damgalanmış grupların, toplumun diğer kesimlerinden ayrılmak veya gizlenmek iç- güdüsüyle oluşturdukları konuşma sistemine ne ad verilir?", "a": "Argo", "w": ["Ağız", "Lehçe", "Şive", "İlişki sözleri"], "e": "Argo gizlenme amaçlı özel dildir."}, {"id": "t14-1", "d": "t", "u": "Genel Tekrar", "q": "I. Kulak verki havasında bahçemizin II. Gök maviliğinden, dal yeşilliğinden III. Bir türkü söylenmede kendiliğinden IV. Nasıl dinlersen öyle, şen veya hazin V. Dinledikçe ömrün artar, öyle güzel!<br><br>Numaralanmış dizelerin hangisinde bir yazım yanlışı vardır?", "a": "I", "w": ["II", "III", "IV", "V"], "e": "Verki: ki ayrı yazılır."}, {"id": "t14-2", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki altı çizili sözcüklerden hangisi terim anlamıyla kullanılmamıştır?<br><small>Altı çizili: A ölçüsünü, B köklerini, C açı, D masasının, E kanal</small>", "a": "Akşam, üzerinde yemek yediğimiz yemek masasının tam ortasında güzel bir çiçek vardı.", "w": ["Öğrenciler, içinde yabancı sözcüklerin yer aldığı şiirlerin ölçüsünü bulmakta zorlanıyor.", "Öğretmen, Türkçe dersinde çekim ya da yapım eki almış sözcüklerin köklerini buldurdu.", "Bugün örneklerden hareketle işlediğimiz açı konusunu çok iyi anladım.", "Annem de kardeşim de yarın kanal tedavisi için dişçiye gidecekmiş."], "e": "Yemek masası terim değildir."}, {"id": "t14-3", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki atasözlerinin hangisinde parantezle boş bırakılan yere iki nokta (:) işareti konulmalıdır?", "a": "Sana vereyim bir öğüt ( ) Kendi ununu kendin öğüt.", "w": ["Kimi köprü bulamaz geçmeye ( ) kimi su bulamaz içmeye.", "Varsa pulun, herkes kulun ( ) yoksa pulun, dardır yolun.", "Çanakta balın olsun ( ) Yemen'den arı gelir.", "Satılık ziftin olsun ( ) Selanik'ten kel gelir."], "e": "Açıklama öncesi iki nokta."}, {"id": "t14-4", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerde altı çizili sözcüklerden hangisi gerçek anlamında kullanılmıştır?<br><small>Altı çizili: A burnu, B kolunu, C el, D gövdesini, E yüz</small>", "a": "İri, hantal gövdesini zorlukla sürüklüyor gibiydi.", "w": ["Ayağında burnu aşınmış eski bir kundura vardı.", "Dikiş makinesinin kolunu koparacakmış gibi çeviriyordu.", "Çok uzaklardan atıldığı belli iki el silah sesi duyuldu.", "Ninem yorganımıza kırımızı çiçekli basma bir yüz geçirdi."], "e": "Gövde gerçek anlamda."}, {"id": "t14-5", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözcük nicel anlamda kullanılmamıştır?<br><small>Altı çizili: A ılık, B sıcak, C geniş, D ağır, E küçük</small>", "a": "Geniş düşünürsen hoşgörünün insan için vazgeçilmez olduğunu anlarsın.", "w": ["Ilık bir duş alırsan kendine gelirsin; ama yine de bazı şeyleri oluruna bırakmayı öğrenmelisin.", "Sıcak bir yaz gününde nerede tatil yapılacağını iyi bilirim ben de.", "Sırtındaki ağır çantayla yürümekte gerçekten zorlanıyordu.", "Küçük bir tabağın içine doldurduğun onca yemekle zayıflayabileceğini mi zannediyorsun?"], "e": "Geniş düşünmek niteldir."}, {"id": "t14-6", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerden hangisinde zıt anlamlı kelimeler bir arada verilmemiştir?", "a": "Bu romanda iyi ve güzel bir arada verilmiştir.", "w": ["Sana çirkin dediler düşmanı oldum güzelin.", "Kışın soğuğunu yaşadıkça yazın sıcağını arar oldum.", "Aşağı tükürsen sakal, yukarı tükürsen bıyık.", "Yaşlı insanları görünce genç oluşumun kıymetini anlıyorum."], "e": "İyi ve güzel zıt değildir."}, {"id": "t14-7", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerden hangisinin sonuna soru işareti (?) konulmaz?", "a": "Yusuf bir daha ne zaman gelir, bilmiyorum", "w": ["Siz de gitmiş miydiniz daha önce Erzurum'a", "Siz bu kitapçıktaki hangi soruları çözemediniz", "Kim, size burada toplantı olduğunu söyledi", "Nasıl bir kitap istediğini size söylemiş miydi"], "e": "Bilmiyorum ile biten cümle soru değildir."}, {"id": "t14-8", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama hatası yapılmamıştır?", "a": "Akşam sizi de bekliyoruz, dedi.", "w": ["Güzel mi güzel bir ev?", "19.Mayıs.1919", "En sevdiğim meyveler…elma, armut, kirazdır.", "Niçin gelmediğini sordu?"], "e": "Aktarma cümlesinde virgül doğrudur."}, {"id": "t14-9", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama hatası yapılmamıştır?", "a": "Çok enteresan şeyler (!) söyledi.", "w": ["Şirin mi şirin bir kedi yavrusu var?", "Bu akşam sen de bizimle gelecek misin…", "Off, yeter artık.", "Bu satırları okuyunca şaşakaldım?"], "e": "(!) alay bildirir."}, {"id": "t14-10", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?", "a": "Sen de bizimle mi geleceksin.", "w": ["Üslûp, kelimeleri bir taşa kazır gibi “hakketmek” sanatıdır.", "Tac Mahal’in yapımı 1632’de başlamıştır.", "Her yeni eser, dış âleme yeni bir bakış gücüyle doğar.", "Sanat büyüdür, mantık değil."], "e": "Soru cümlesine soru işareti konur."}, {"id": "t14-11", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?", "a": "Tören 12.30da bitti.", "w": ["Oh, mis gibi!", "Kardeşi İstanbul’da yaşıyormuş.", "Bu çikolatalara bayıldım!", "Bu çiçekler o kadar güzel ki…"], "e": "12.30’da olmalı."}, {"id": "t14-12", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?", "a": "At ölür, meydan kalır, yiğit ölür, şan kalır.", "w": ["Sanatın aslî görevi öğretmek değil; hissettirmek, duyurmak, sezdirmektir.", "Deneme Suut Kemal Yetkin’in “Günlerin Götürdüğü” isimli eserinden alınmıştır.", "Balıkçılar, Ada’nın öteki kıyısına geçmişlerdi.", "En sevdiğim meyveler; kiraz, çilek ve elmadır."], "e": "⚠️ Anahtar A; E’deki noktalı virgül de hatalıdır."}, {"id": "t14-13", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?", "a": "Ne konuşulanları dinliyor, ne de olanları anlatmak istiyordu.", "w": ["Geldik ama sizi bulamadık, dedi.", "Akşam yemeği için sebze, meyve alacağım.", "Kız çocuklarının adları Ayşe, Müge; erkek çocuklarının adları Murat, Mehmet’tir.", "Düşünmek, duymak, düşlemek, sevmek gibi anlamak da insanoğlunun doğal bir özelliğidir."], "e": "Ne… ne arasına virgül konmaz."}, {"id": "t14-14", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?", "a": "Şirin mi şirin bir kedisi var?", "w": ["Yarın mı geliyorlar?", "Akşam siz de bizimle gelecek misiniz?", "Hazırladığı çanta bu muymuş?", "Eşyaları yerine koydun mu?"], "e": "Pekiştirmede soru işareti konmaz."}, {"id": "t14-15", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir sözün yazımı yanlıştır?", "a": "Sen sağol, dedikten sonra hepimize veda edip gitmişti.", "w": ["Ağrı Dağı’na tırmanmaya çalışan dağcılar, zor anlar yaşadı.", "Uzak Doğu’da üretilen arabalar ülkemizde çok satılıyor.", "KKTC’de okuyan oğlum umarım bu yıl üniversiteyi bitirecek.", "Koyu bir karanlık çöktüğü zaman tarladaki bütün işler bitmeli."], "e": "Sağ ol ayrıdır."}, {"id": "t14-16", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde bir yazım yanlışı yapılmıştır?", "a": "Eşyalarım çanta da duruyor.", "w": ["Çocuklar bahçede oynuyorlar.", "Seslendiğimi de duymamış mı?", "Kuşlar ağaçta ötüşüyor.", "Ben de geleceğim, dedi."], "e": "Çantada bitişik yazılır."}, {"id": "t14-17", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde eş sesli (sesteş) bir kelime yoktur?", "a": "İnce davranışlı bir insandı.", "w": ["O akşam balkonun kapısı aralık kalmıştı.", "Yemeği ocakta unutup dışarı çıkmışsın.", "Uzanıp daldan bir salkım üzüm aldım.", "Geçen akşam çay içip sohbet ettiler."], "e": "İnce sözcüğü burada sesteş sayılmaz."}, {"id": "t14-18", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde sayıların yazımı ile ilgili bir yanlışlık vardır?", "a": "Sınava ellibeş kişi katıldı.", "w": ["Sinema 17.30’da başlayacak.", "Cumhuriyet 29 Ekim 1923’te kuruldu.", "Pazardan üç kilo elma aldım.", "Toplantıda on beş kişi vardı."], "e": "Elli beş ayrıdır."}, {"id": "t14-19", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde soyut bir kelime yoktur?", "a": "Hafif hafif esiyordu rüzgar bu sahilde.", "w": ["En başta umudu olmayan adam şiir yazamaz.", "Edebiyat öncelikle büyük bir özveri gerektirir.", "İnce bir ruh kadar bilgi de lazımdır yazar için.", "İzlerken en çok korku duyduğum film buydu."], "e": "Hafif, rüzgâr gibi sözler somuttur."}, {"id": "t14-20", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde terim yoktur?", "a": "Halk ve Divan edebiyatının ortak yönleri üzerine konuşuldu.", "w": ["Genellikle aruz ölçüsünü kullanmış bir şairdir.", "Oyun, oyucular ve dekor, tam bir ahenk içinde verilmişti.", "Okuduğumuz bu güzel şiirin teması \"bayrak\"tır.", "Şiirin dördüncü mısraları nakarat biçiminde devam ediyor."], "e": "Oyuncu, dekor terim sayılmamış."}, {"id": "t14-21", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde türetilirken ünlü düşmesine uğramış bir sözcük vardır?", "a": "Kavşakta yaşanan kaza yüzünden trafik kilitlendi.", "w": ["Bunları bir türlü aklım almıyor.", "Gönlümden ona biraz para vermek geçmişti.", "Bağrım yandı, bana bir bardak su verin.", "Kaybolan çocuğu bulmak için polise gitmemiz gerekiyor."], "e": "⚠️ Anahtar kavşak; kaybolmak da düşme örneğidir."}, {"id": "t14-22", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde ünlem işareti (!) yanlış kullanılmıştır?", "a": "Kardeşine bağırıp duruyor!", "w": ["Vah vah! Kadıncağız ne hallere düşmüş.", "Bu parlak fikirleri(!)nereden buldun?", "Ay! Sen miydin?", "Hey arkadaş! Biraz bakar mısın?"], "e": "Ünlem yanlış yerde."}, {"id": "t14-23", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde ünsüz türemesine uğramış sözcük vardır?", "a": "Son konuştuğumuz konu hakkında sizin de görüşlerinizi almak istiyoruz.", "w": ["Onu arayamadığı için benimle görüşmek istemiş.", "Hangi seçeneğin doğru olduğunu düşünüyorsanız onu optik forma işaretleyiniz.", "Çocuk parkında oynayan çocukların neşesini gördükçe mutlu oluyorum.", "Hastanede yatan bir hasta için kan bulmamız gerekiyor."], "e": "Hakkında: k türemesi."}, {"id": "t14-24", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde yan anlamda kullanılan bir kelime vardır?", "a": "Ayakkabının burnu yıpranmış.", "w": ["Çekmeceyi kapatır mısın?", "Kuşun kanadı yaralı idi.", "Sıcaktan burnu kanamış.", "Çocuğun karnı ağrıyor."], "e": "Ayakkabının burnu yan anlamdır."}, {"id": "t14-25", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı vardır?", "a": "Herkezin yazma şekli, üslubu birbirinden farklıdır.", "w": ["Yazma bir nevi parmak izi gibidir, bu sebeple o izde kimsenin katkısı yoktur.", "Yazma bir takım işidir; yazar, grubun üyelerini hesaba katmak zorundadır.", "Bireysellik yazma sürecinin en önemli aşamasıdır.", "Özgün olmayan bir eser sadece sağdan soldan toplanan bilgisayarlar gibidir."], "e": "Herkesin olmalı."}, {"id": "t14-26", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?", "a": "Bir çift sözetmeme iznin var mı, dedi.", "w": ["Tüfek icat oldu, mertlik bozuldu, deyip okuyup yazmayı da bırakmıştı.", "İkisi de yep yeni insanlar oluvereceklerdi.", "Bu dağların başında pınarlar varki suyun güzel anası pınarlar.", "Oysa ki ne sanat, ne tarih bakımından hiç bir değeri yoktur."], "e": "Deyip doğru yazılmıştır."}, {"id": "t14-27", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?", "a": "Şehrin birçok yerinde parklar vardı.", "w": ["Ahmet ağa güvercinlerine gözü gibi bakıyor.", "Elmanın eşkimsi bir tadı vardı.", "Anlışanlı zaferlerle doludur tarihimiz.", "Onu görmiyeli yıllar oldu."], "e": "Birçok bitişiktir."}, {"id": "t14-28", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?", "a": "Onlar da gidince evde yapayalnız kaldı.", "w": ["Sabahki adam, 2’inci odada sizi bekliyor.", "Ondan haber almayalı yirmibir gün oldu.", "Böyle davranmakla hiçte iyi yapmadığını anladı.", "“Ben hata yapmadımki cezalandırılayım.” dedi"], "e": "Yapayalnız doğrudur."}, {"id": "t14-29", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerden hangisinde bir ünlü düşmesi yoktur?", "a": "hissetmek", "w": ["seyretmek", "kaybolmak", "kahrolmak", "hapsetmek"], "e": "Hissetmekte ünsüz türemesi var."}, {"id": "t14-30", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerden hangisinde bir ünsüz düşmesi yoktur?", "a": "azıcık", "w": ["küçücük", "minicik", "büyücek", "sıcacık"], "e": "Büyücekte düşme ders anahtarına göre yoktur; k düşmesi tartışmalıdır."}, {"id": "t14-31", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerden hangisinde ünlü düşmesi olmamıştır?", "a": "kitaplık", "w": ["kahvaltı", "güllaç", "nasıl", "sütlaç"], "e": "Kitaplıkta düşme yok."}, {"id": "t14-32", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerden hangisinde ünlü türemesi vardır?", "a": "sapasağlam", "w": ["bembeyaz", "yemyeşil", "sapsarı", "masmavi"], "e": "Sapa-sağlam: a türer."}, {"id": "t14-33", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisi somut anlamlıdır?", "a": "rüzgâr", "w": ["sevgi", "fikir", "rüya", "hayal"], "e": "Rüzgâr duyulur, somuttur."}, {"id": "t14-34", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisi soyut anlamlıdır?", "a": "saygı", "w": ["elektrik", "çiçek", "ağaç", "ev"], "e": "Saygı soyuttur."}, {"id": "t14-35", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisi terimdir?", "a": "kare", "w": ["ev", "kuş", "çiçek", "mavi"], "e": "Kare terimdir."}, {"id": "t14-36", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisi topluluk ismidir?", "a": "kurul", "w": ["masayı", "çiçeği", "kuş", "çocuklar"], "e": "Kurul topluluk adıdır."}, {"id": "t14-37", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde bir ünlü düşmesi yoktur?", "a": "affetmek", "w": ["burnu", "alnını", "doğarken", "çağrışma"], "e": "Affetmekte türeme var."}, {"id": "t14-38", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi olmuştur?", "a": "cumartesi", "w": ["salı", "cuma", "pazar", "perşembe"], "e": "Cuma ertesi → cumartesi."}, {"id": "t14-39", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi vardır?", "a": "burnu", "w": ["beniz", "geniz", "boyun", "beyin"], "e": "Burun → burnu."}, {"id": "t14-40", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi yoktur?", "a": "ağız", "w": ["alnı", "karnı", "genzi", "burnu"], "e": "Ağız yalın, düşme yok."}, {"id": "t14-41", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünlü türemesi vardır?", "a": "azıcık", "w": ["alçacık", "incecik", "minicik", "ufacık"], "e": "Az-ı-cık: ders anahtarı."}, {"id": "t14-42", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünsüz düşmesi yoktur?", "a": "açacak", "w": ["ufacık", "minicik", "küçücük", "çabucak"], "e": "Açacakta düşme yok."}, {"id": "t14-43", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünsüz türemesi vardır?", "a": "reddetmek", "w": ["bahsetmek", "nakletmek", "emretmek", "hükmetmek"], "e": "Red → reddetmek."}, {"id": "t14-44", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinde ünsüz türemesi vardır?", "a": "affetmek", "w": ["keşfetmek", "kaybetmek", "seyretmek", "bahsetmek"], "e": "Af → affetmek."}, {"id": "t14-45", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinin yazımı yanlıştır?", "a": "yanlız", "w": ["büsbütün", "güpegündüz", "bilinçaltı", "akşamüstü"], "e": "Doğrusu yalnız."}, {"id": "t14-46", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki kelimelerin hangisinin yazımı yanlıştır?", "a": "herkez", "w": ["her gün", "hiçbir", "birçok", "herhangi"], "e": "Doğrusu herkes."}, {"id": "t14-47", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki tarih yazımlarından hangisi yanlıştır?", "a": "11.Mayıs.2015", "w": ["11 Mayıs 2015", "11.05.2015", "11/05/2015", "11/V/2015"], "e": "Ay adıyla nokta kullanılmaz."}, {"id": "t14-48", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdaki tek heceli sözcüklerin hangisinde ünsüz yumuşaması görülmez?", "a": "Maç", "w": ["Çok", "Kurt", "Kalp", "Dert"], "e": "⚠️ Anahtar Maç; Çok da yumuşamaz."}, {"id": "t14-49", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdakilerden hangisi büyük ünlü uyumuna uymamaktadır?", "a": "Bilgisayar", "w": ["Masa", "Labaratuvar", "Süpürge", "Motor"], "e": "⚠️ Anahtar A; Motor ve Labaratuvar da uymaz."}, {"id": "t14-50", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdakilerden hangisinde sayıların yazımıyla ilgili bir yanlışlık yapılmıştır?", "a": "Aradan onbeş yıl geçmişti.", "w": ["Saatte 180 km. hızla gidiyordu.", "20. yüzyıl bir bunalım yüzyılı oldu.", "Beni üç beş gün sonra arayabilirsin.", "8.30 vapurunu kaçırmayalım."], "e": "On beş ayrıdır."}, {"id": "t14-51", "d": "t", "u": "Genel Tekrar", "q": "Dünyada kusursuz iki insan vardır ( ) Biri ölmüştür ( ) diğeri de doğmamıştır( )<br><br>Boş bırakılan yerlere sırasıyla, hangi noktalama işaretleri getirilmelidir?", "a": "(:) (,) (.)", "w": ["(.) (;) (.)", "(.) (,) (.)", "(:) (,) (…)", "(!) (,) (.)"], "e": "İki nokta, virgül, nokta."}, {"id": "t14-52", "d": "t", "u": "Genel Tekrar", "q": "Edebiyat ( ) sanat ( ) siyaset ( ) gibi alanlarda ünlenmiş kişilerin yaşamını anlatan yazılara yaşam öyküsü denir.<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?", "a": "(,) (,) (…)", "w": ["(;) (,) (…)", "(,) (,) (;)", "(:) (,) (…)", "(,) (;) (,)"], "e": "Sıralamada virgül, sonda üç nokta."}, {"id": "t14-53", "d": "t", "u": "Genel Tekrar", "q": "Erik ( ) çilek ve kiraz bahar ( ) nar ( ) elma ve armut güz meyveleridir ( )<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?", "a": "( , ), ( ; ), ( , ), (. )", "w": ["( , ), ( : ), ( ! ), ( . )", "( , ), ( ; ), ( ! ), ( .)", "( , ), ( : ), ( . ), ( :)", "( , ), ( ; ), ( . ), ( .)"], "e": "Grupları noktalı virgül ayırır."}, {"id": "t14-54", "d": "t", "u": "Genel Tekrar", "q": "Gerçi bir süre sonra ( ) tam kalbimiz yalana kayıtsız kaldığında ( ) bize yalan söylemeye hiç ihtiyaç duymayacaktır neredeyse ( ) çünkü yalan hayatı bizi ilgilendirmeyecektir ( )<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?", "a": "(-) (-) (,) (.)", "w": ["(/) (/) (;) (.)", "(,) (-) (;) (.)", "(… ) (,) (,) (.)", "(:) (-) (,) (.)"], "e": "Ara söz kısa çizgiyle ayrılır."}, {"id": "t14-55", "d": "t", "u": "Genel Tekrar", "q": "Aşağıdakilerden hangisinde kelime-ses olayı yanlış eşleştirilmiştir?", "a": "oynuyor-ünsüz türemesi", "w": ["aklı-ünlü düşmesi", "ufacık-ünsüz düşmesi", "nasıl-ünlü düşmesi", "bayrağı-ünsüz yumuşaması"], "e": "Oynuyor: ünlü daralmasıdır."}, {"id": "t14-56", "d": "t", "u": "Genel Tekrar", "q": "Oh ( ) Geniş minderli ( ) aralıklı bir köşe ( ) Tuhafı ( ) bu aralıkların üst tarafındaki pencereler kafesli ( )<br><br>Bu parçada parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?", "a": "(!) (,) (…) (,) (.)", "w": ["(:) (,) (.) (;) (…)", "(!) (,) (.) (,) (…)", "(:) (,) (.) (;) (.)", "(;) (,) (.) (,) (.)"], "e": "Ünlem, virgül, üç nokta."}, {"id": "t14-57", "d": "t", "u": "Genel Tekrar", "q": "Yer adlarına ilk isimden sonra gelen “deniz, nehir, göl, dağ, boğaz vb.” tür bildiren isimler büyük harfle başlar.<br><br>Yukarıdaki kurala göre, aşağıdaki cümlelerde altı çizili bölümlerden hangisinin yazımı yanlıştır?<br><small>Altı çizili: göl, ova, nehir ve dağ adları</small>", "a": "Erciyes dağı, Kayseri il sınırları içinde yer almaktadır.", "w": ["Aral Gölü, dünyanın en derin göllerinden biridir.", "Haymana Ovası, Ankara ile Konya arasındadır.", "Yunanistan’la aramızdaki sınır Meriç Nehri’dir.", "Türkiye’nin en büyük gölü Van Gölü’dür."], "e": "Erciyes Dağı büyük yazılır."}];
+const TRQ=[
+  {
+    "id": "t10-1",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "“Bu kumaş yazın giyilmez, insanı pişirir.” cümlesinde altı çizili sözcük hangi anlamda kullanılmıştır?<br><small>Altı çizili: pişirir</small>",
+    "a": "Mecaz anlam",
+    "w": [
+      "Temel anlam",
+      "Yan anlam",
+      "Eşanlam",
+      "Karşıt anlam"
+    ],
+    "e": "Pişirmek burada mecazdır."
+  },
+  {
+    "id": "t10-2",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "Aşağıdaki cümlelerin hangisinde sakin sözcüğü “Gürültü ve patırtıdan uzak, sessiz” anlamında kullanılmıştır?",
+    "a": "Sokak hiç olmadığı kadar sakindi.",
+    "w": [
+      "Hatta bazen kendimi hepsinden fazla sakin buluyorum.",
+      "Sakin bir hayat isterdi.",
+      "Kızacak zannettim, fakat her şeye rağmen çok sakin.",
+      "Hiçbiri"
+    ],
+    "e": "Sessiz sokak anlamı."
+  },
+  {
+    "id": "t10-3",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "“Sıcak” sözcüğü aşağıdaki cümlelerin hangisinden mecaz anlamda kullanılmıştır?",
+    "a": "Sıcak bir gülümsemeyle baktı.",
+    "w": [
+      "Bugün hava ne kadar sıcak!",
+      "Bu sıcakta oturamam.",
+      "Sıcak etkisini artıracak gibi.",
+      "Sıcak hava yurdu ter etti."
+    ],
+    "e": "Sıcak gülümseme mecazdır."
+  },
+  {
+    "id": "t10-4",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "Yazılışları ve söylenişleri aynı olan bazı sözcüklerin anlam bakımından farklı olması durumuna ……………… adı verilir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
+    "a": "Eşseslilik",
+    "w": [
+      "Karşıt anlamlılık",
+      "Yan anlam",
+      "Yakın anlam",
+      "Mecaz anlam"
+    ],
+    "e": "Eş seslilik."
+  },
+  {
+    "id": "t10-5",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "İki sözcüğün anlam bakımından birbirine aykırı iki anlam belirtmesine karşıt anlamlılık denir. Buna göre aşağıdaki cümlelerin hangisinde karşıt(zıt) anlamlı kelimeler vardır?",
+    "a": "Ne bir adım ileriye, ne bir adım geriye gidebiliyorlardı.",
+    "w": [
+      "Hava soğur soğumaz ortalıktan kayboldular.",
+      "Neden sözlerim asla dinlenmiyor.",
+      "Uyur uyumaz yanıma gel.",
+      "Gide gide bir ulu çınar gördüler."
+    ],
+    "e": "İleri ve geri zıttır."
+  },
+  {
+    "id": "t10-6",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "“Bu kişi hakkında bildiklerimi, size dilimin döndüğü kadar anlatayım.” cümlesinde altı çizili sözcük hangi anlamda kullanılmıştır?<br><small>Altı çizili: dilimin döndüğü kadar</small>",
+    "a": "Anlatmaya gücü yettiği kadar",
+    "w": [
+      "En doğru biçimde",
+      "Kısa ve öz biçimde",
+      "En ince ayrıntısına kadar",
+      "Yavaş ve anlaşılır biçimde"
+    ],
+    "e": "Gücü yettiğince demektir."
+  },
+  {
+    "id": "t10-7",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözcük nicel anlamda kullanılmamıştır?<br><small>Altı çizili: A ılık, B sıcak, C geniş, D ağır, E küçük</small>",
+    "a": "Geniş düşünürsen hoşgörünün insan için vazgeçilmez olduğunu anlarsın.",
+    "w": [
+      "Ilık bir duş alırsan kendine gelirsin; ama yine de bazı şeyleri oluruna bırakmayı öğrenmelisin.",
+      "Sıcak bir yaz gününde nerede tatil yapılacağını iyi bilirim ben de.",
+      "Sırtındaki ağır çantayla yürümekte gerçekten zorlanıyordu.",
+      "Küçük bir tabağın içine doldurduğun onca yemekle zayıflayabileceğini mi zannediyorsun?"
+    ],
+    "e": "Geniş düşünmek niteldir."
+  },
+  {
+    "id": "t10-8",
+    "d": "t",
+    "u": "Sözcükte Anlam",
+    "q": "Aşağıdaki dizelerin hangisinde soyut anlamlı sözcüğe yer verilmemiştir?",
+    "a": "Tahtayı kurt oydu, taş yosunlandı.",
+    "w": [
+      "Yan yana sessizce mevsimle keder.",
+      "Hicrana aldanmış kalbimde geçsin.",
+      "Esen rüzgârlara sen neşeni ver.",
+      "Bunca güzelliği nasıl koyup gideceğiz?"
+    ],
+    "e": "Tahta, kurt, taş, yosun somuttur."
+  },
+  {
+    "id": "t11-1",
+    "d": "t",
+    "u": "Cümle",
+    "q": "Aşağıdakilerden hangisi bir sıralı cümledir?",
+    "a": "Şafaktan önce uyandım, bahar odamdaydı.",
+    "w": [
+      "Mayıs çiçekleri etrafa güzel bir koku yaydı.",
+      "Cihanda lezzet alınmaz bu duygudan fazla",
+      "Bir serinlik duyarız ondaki büyük huzurdan",
+      "Yarın boynu bükük döneceğim odama"
+    ],
+    "e": "İki yargı virgülle bağlanmış."
+  },
+  {
+    "id": "t11-2",
+    "d": "t",
+    "u": "Cümle",
+    "q": "Aşağıdakilerden hangisi yüklemine göre diğerlerinden farklı bir cümledir?",
+    "a": "Bana tuhaf bir biçimde saygılı davranmaya çalışıyordu.",
+    "w": [
+      "Ertesi gün, onlar için koşuşturmayla geçen sıkıntılı bir gündü.",
+      "İçeri girdiğimde evin her tarafı derli topluydu.",
+      "Yıllar önce tanımış olduğum adama benzerliği pek azdı.",
+      "Yaşlı adam ağlamamak için kendini zor tutuyor gibiydi."
+    ],
+    "e": "E eylem, diğerleri ad cümlesidir."
+  },
+  {
+    "id": "t11-3",
+    "d": "t",
+    "u": "Cümle",
+    "q": "(I) Kendimi neşeli hissediyordum. (II)Bunun belli bir nedeni, bir açıklaması yoktu. (III)En küçük şey bile gülümsetiyordu beni. (IV)Bakışlarımda hayretten başka bir şey okunmuyordu. (V)Sanki bir parçam genişliyor, farklı bir biçimde soluk alıyordu.<br><br>Yukarıdaki parçada numaralanmış cümlelerle ilgili olarak aşağıdaki yargılardan hangisi yanlıştır?",
+    "a": "V. cümle birleşik bir cümledir.",
+    "w": [
+      "I. olumlu ve basittir.",
+      "II. ad cümlesidir.",
+      "III. devrik cümledir.",
+      "IV. olumsuz bir cümledir."
+    ],
+    "e": "V. cümle sıralıdır."
+  },
+  {
+    "id": "t11-4",
+    "d": "t",
+    "u": "Cümle",
+    "q": "Çeviriye, yazarlığa hazırlık olsun diye başladım. Sonunda çevirinin de bir tür yaratıcılık olduğunu kavradım. Ancak yaratıcılığın, çeviri yapmak için yeterli olmadığını gördüm. Yaratıcılığın yanı sıra Türkçenin de çok iyi bilinmesi gerektiği düşüncesine vardım. Çünkü bir çevirmen, yabancı dili çok iyi bilse de, yapıtı sözcüğü sözcüğüne çevirse de Türkçenin havasını, suyunu, kokusunu bilmiyorsa yazarı dilimize nasıl buyur edebilir?<br><br>Bu parçaya göre çeviride başarılı olmanın koşullarından biri aşağıdakilerden hangisidir?",
+    "a": "Türkçenin inceliklerini tanıma",
+    "w": [
+      "Yazma denemeleri yapma",
+      "Çeviride sınırlamadan kaçınma",
+      "Tıpatıp çevirinin sakıncasını bilme",
+      "Uzun bir hazırlık dönemi yaşama"
+    ],
+    "e": "Türkçeyi iyi bilmek gerekir."
+  },
+  {
+    "id": "t11-5",
+    "d": "t",
+    "u": "Cümle",
+    "q": "(I)Fuat Köprülü çok iyi biliyor Türk edebiyatını. (II) Sadece çağdaş, kendi yaş grubunu değil. (III) Türk edebiyatının, Türkiye dışında kalanlarını da biliyordu. ( IV) Türk edebiyatının kültürünü bilenlerin çok sayıda olduğunu sanmıyorum. (V) Birçok araştırmacı belirli alanlarda yoğunlaşmıştı._<br><br>Yukarıdaki parçada numaralanmış cümlelerin hangisinde bir “zannetme” anlamı vardır?",
+    "a": "IV",
+    "w": [
+      "I",
+      "II",
+      "III",
+      "V"
+    ],
+    "e": "Sanmıyorum: zan anlamı."
+  },
+  {
+    "id": "t11-6",
+    "d": "t",
+    "u": "Cümle",
+    "q": "Her şeyden şüphe edeceksiniz; hiçbir hazır bilgiyi ________.<br><br>Yukarıdaki cümle aşağıdakilerden hangisiyle sürdürülemez?",
+    "a": "şüpheyle karşılamayacaksınız.",
+    "w": [
+      "kabullenmeyeceksiniz.",
+      "araştırmadan kabul etmeyeceksiniz.",
+      "doğrudur diye hemen almayacaksınız.",
+      "hemen kabul etmeyeceksiniz."
+    ],
+    "e": "Cümleyle çelişir."
+  },
+  {
+    "id": "t11-7",
+    "d": "t",
+    "u": "Cümle",
+    "q": "“İstanbul bizim başrol karakterlerimizden bir tanesidir; kendisi filmde layığıyla oynatılmıştır.”<br><br>Böyle diyen bir yönetmen aşağıdakilerden hangisini ifade etmek istemiştir?",
+    "a": "Filmde İstanbul’un güzelliklerini yansıtan sahnelere geniş yer verilmiştir.",
+    "w": [
+      "Filmin kahramanı İstanbullu bir oyuncudur.",
+      "Film, İstanbul Film Festivali’ne katılma amacıyla çekilmiştir.",
+      "Filmde İstanbul’a göç eden bir ailenin yaşadıkları anlatılmıştır.",
+      "Filmde İstanbul’un tarihi mekânlarında geçen olaylar konu edilmiştir."
+    ],
+    "e": "İstanbul’a geniş yer verilmiş."
+  },
+  {
+    "id": "t11-8",
+    "d": "t",
+    "u": "Cümle",
+    "q": "I. Yeni yıla girdiğimiz şu dakikalarda sokaklar bomboş görünüyor. II. Güneşli havanın tadını çıkaran çocuklar bir türlü içeri girmiyordu. III. Üniversite sınavına geçen yıl da girmiştim ama başarılı olamamıştım. IV. İpin ucunu kaçırdı yine, bir türlü konuya giremiyor. V. Yazılı sınavdan sonra bir de yetenek sınavına girecekmiş.<br><br>“Girmek” sözcüğü yukarıdaki cümlelerin hangi ikisinde aynı anlamda kullanılmıştır?",
+    "a": "III ve V",
+    "w": [
+      "I ve II",
+      "I ve IV",
+      "II ve IV",
+      "II ve V"
+    ],
+    "e": "Sınava katılmak anlamı."
+  },
+  {
+    "id": "t11-9",
+    "d": "t",
+    "u": "Cümle",
+    "q": "“Ne zaman annem aklıma düşse o vagondan evi hatırlıyorum, sisler arasında beliren bir masal gemisi gibi.”<br><br>Yukarıdaki cümle ile ilgili olarak aşağıdakilerden hangisi söylenemez?",
+    "a": "Öge dizilişine göre kurallıdır.",
+    "w": [
+      "Yapısına göre şartlı birleşik cümledir.",
+      "Yüklemine göre eylem cümlesidir.",
+      "Temel cümlede edat öbeği vardır.",
+      "Nesnesinde sıfat-fiil vardır."
+    ],
+    "e": "Yüklem sonda değil, kurallı denemez."
+  },
+  {
+    "id": "t11-10",
+    "d": "t",
+    "u": "Cümle",
+    "q": "“Vagonun çatısına çekilmiş iplere dolaşık ebruli, mavi kahkaha çiçekleri, cennet süpürgeleri, kadifeler, hatta teneke kutulara dikilmiş iki de karanfil vardı.”<br><br>Yukarıdaki cümleyle ilgili aşağıdakilerden hangisi doğrudur?",
+    "a": "Basit cümle",
+    "w": [
+      "Sıralı cümle",
+      "Ünlem cümlesi",
+      "Eylem cümlesi",
+      "Devrik cümle"
+    ],
+    "e": "Tek yüklem: basit."
+  },
+  {
+    "id": "t11-11",
+    "d": "t",
+    "u": "Cümle",
+    "q": "“Havalar serinleyince karanfilleri içeri alırdık.” cümlesiyle yapısı, yükleminin yeri ve türü yönünden aynı olan cümle aşağıdakilerden hangisidir?",
+    "a": "Babam akşamları erkenden gelirdi.",
+    "w": [
+      "Biliyorsun, her yıl Antalya’ya giderdik.",
+      "Böylece Ayten abla evlenmiş erkenden.",
+      "Babası cephede kalan çocukları hatırlar, ağlardı.",
+      "Abim çok yakışıklı adamdı."
+    ],
+    "e": "Basit, kurallı, eylem cümlesi."
+  },
+  {
+    "id": "t12-1",
+    "d": "t",
+    "u": "Yazım",
+    "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözün yazımı yanlıştır?<br><small>Altı çizili: A birkaçını, B pekçoğunu, C birçok, D her şey, E herkes</small>",
+    "a": "Bu kitapların pekçoğunu okumuştuk.",
+    "w": [
+      "Testteki sorulardan birkaçını çözememişti.",
+      "O gün birçok arkadaşla görüşmüştüm.",
+      "Her şey istediğimiz biçimde düzenlenmişti.",
+      "Salondaki herkes, sanki birbirini tanıyordu."
+    ],
+    "e": "Pek çoğu ayrı yazılır."
+  },
+  {
+    "id": "t12-2",
+    "d": "t",
+    "u": "Yazım",
+    "q": "Aşağıdaki cümlelerden hangisinde bir yazım yanlışı vardır?",
+    "a": "Yalnız iki değil, üçte çok kolay bir soruydu.",
+    "w": [
+      "Bazı sınavlarda oldukça kolay sorular çıkabiliyor.",
+      "Son sınavda da birçok soru kolayca çözülebilecek cinstendi.",
+      "Bazı öğrenciler, soruların tümünü okumadan sınavın zor olduğunu iddia da edebiliyorlar.",
+      "Öğrenci için çözebildiği soru basit, çözemediği de zor sorudur."
+    ],
+    "e": "Üç de: bağlaç ayrılır."
+  },
+  {
+    "id": "t12-3",
+    "d": "t",
+    "u": "Yazım",
+    "q": "Aşağıdaki cümlelerden hangisinde bir yazım yanlışı vardır?",
+    "a": "Son olarak da sayfa 125'te ki soruları cevaplandırın.",
+    "w": [
+      "Bu kitaptaki bütün konulara çalışmalısınız.",
+      "Testteki soruları çözmeden başka konuya geçmeyin.",
+      "Konuyu her yönüyle anlayın ki daha sonra bir sorun yaşamayın.",
+      "Cevapları, kitaplarınızın arkasındaki cevap kâğıdına işaretleyin."
+    ],
+    "e": "125’teki bitişik yazılır."
+  },
+  {
+    "id": "t12-4",
+    "d": "t",
+    "u": "Yazım",
+    "q": "Aşağıdaki dizelerin hangisinde bir yazım yanlışı vardır?",
+    "a": "Uyanabilirmiyiz sanki böyle bir rüyadan?",
+    "w": [
+      "Yaşamanın en güzel noktasında durmuşuz.",
+      "Bir huzur ahengine dalmış gönüllerimiz.",
+      "İçimizdedir işte bu suyun serinliği.",
+      "Asırlar kadar tatlı ve uzun bir andı."
+    ],
+    "e": "Soru eki ayrılır: uyanabilir miyiz."
+  },
+  {
+    "id": "t12-5",
+    "d": "t",
+    "u": "Yazım",
+    "q": "İlgi zamiri olan \"-ki\" ve sıfat yapan \"-ki\" bitişik yazılır. Bağlaç olan \"ki\" ayrı yazılır.<br><br>Buna göre aşağıdaki cümlelerin hangisinde \"ki\"nin yazımı ile ilgili bir yanlışlık yapılmıştır?",
+    "a": "Karşıda ki mor çiçekli çalı kümesini gördü.",
+    "w": [
+      "Bizimkiler gün ışımadan uyandı.",
+      "Avludaki şadırvanın suyu gür çıkıyordu.",
+      "Öyle çok acıkmıştı ki midesi kazınıyordu.",
+      "Azıcık ilerideki denizin sesi bile duyulmuyordu."
+    ],
+    "e": "Karşıdaki bitişik yazılır."
+  },
+  {
+    "id": "t13-1",
+    "d": "t",
+    "u": "Noktalama",
+    "q": "Gençlikte günler kısa, yıllar uzun ( ) yaşlılıkta da günler uzun ( ) yıllar kısadır ( )<br><br>Yukarıda parantezlerle belirtilen yerlere aşağıdakilerden hangisinde verilen noktalama işaretleri getirilmelidir?",
+    "a": "(;) (,) (.)",
+    "w": [
+      "(,) (,) (.)",
+      "(;) (:) (.)",
+      "(,) (;) (.)",
+      "(,) (.) (.)"
+    ],
+    "e": "Sıralı cümleler noktalı virgülle ayrılır."
+  },
+  {
+    "id": "t13-2",
+    "d": "t",
+    "u": "Noktalama",
+    "q": "Hayatta güç olan üç şey vardır ( ) bir sırrı saklamak ( ) bir yarayı unutmak ( ) boş zamanı kullanmak ( )<br><br>Yukarıda parantezlerle belirtilen yerlere aşağıdakilerden hangisinde verilen noktalama işaretleri getirilmelidir?",
+    "a": "(:) (,) (,) (.)",
+    "w": [
+      "(:) (;) (,) (…)",
+      "(;) (,) (,) (.)",
+      "(.) (,) (,) (.)",
+      "(.) (;) (;) (…)"
+    ],
+    "e": "Açıklamadan önce iki nokta."
+  },
+  {
+    "id": "t13-3",
+    "d": "t",
+    "u": "Noktalama",
+    "q": "Aşağıdaki cümlelerden hangisinin sonuna soru işareti getirilmez?",
+    "a": "İzmir'e taşındığımızda ben kaç yaşındaydım, şimdi hatırlamıyorum",
+    "w": [
+      "Siz buraya ilk kez Halil Rıfkı ile mi geldiniz",
+      "Bu saatte gidersek yer bulabilir miyiz, ne dersiniz",
+      "Orada yer yoksa başka bir yere mi gidelim",
+      "Bizim çok vaktimiz yok; raporun hazırlanması ne kadar sürer"
+    ],
+    "e": "Sözde soruya işaret konmaz."
+  },
+  {
+    "id": "t13-4",
+    "d": "t",
+    "u": "Noktalama",
+    "q": "Aşağıdaki cümlelerin hangisinde kesme (‘) işaretinin kullanımı yanlıştır?",
+    "a": "Erzincan’lı bir arkadaşına yardım etmiş.",
+    "w": [
+      "Onlar da biz de bir daha Side’ye gitmedik.",
+      "TRT’nin yeni vericisi bugün hizmete giriyor.",
+      "Bize neden Antalya’nın haritasını göndermiş?",
+      "Ankara’nın bu kesimine yazın su verilmiyor."
+    ],
+    "e": "Yapım eki ayrılmaz: Erzincanlı."
+  },
+  {
+    "id": "t13-5",
+    "d": "t",
+    "u": "Noktalama",
+    "q": "Düşünüyordum; oturan kimdi (I) Amcası mı (II) yoksa dayısı mıydı (III) Bana niye bu konuda hiçbir şey söylememişti (IV) Bu gizlilik nedendi (V)<br><br>Yukarıda, numaralanmış yerlerden hangisine farklı bir noktalama işareti getirilmelidir?",
+    "a": "II",
+    "w": [
+      "I",
+      "III",
+      "IV",
+      "V"
+    ],
+    "e": "Amcası mı yoksa: virgül gerekir, diğerleri soru."
+  },
+  {
+    "id": "t2-1",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Kültür, insanın doğada var olana karşın doğaya kattığı her şeydir. Ama bu durum kültürün yaratıcısı olan insanın tümüyle özgür olduğu anlamına gelmez. Kutuplarda ahşap ev yapılamayacağı gibi yağmurun çok yağdığı yerlerde de düz çatılı evler yapmak gereksizdir.<br><br>Bu parçada kültürün hangi özelliğinden söz edilmektedir?",
+    "a": "Doğal koşullardan etkilendiğinden",
+    "w": [
+      "Toplumsal bir varlık olduğundan",
+      "Toplumdan topluma değiştiğinden",
+      "Evrensel bir olgu olduğundan",
+      "Başka kültürlerle etkileşim hâlinde olduğundan"
+    ],
+    "e": "İklim ve coğrafya kültürü biçimlendirir."
+  },
+  {
+    "id": "t2-2",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Aşağıdakilerden hangisi dilin toplum hayatındaki yerini ve önemini göstermez?",
+    "a": "Dilbilimin konusunu oluşturması",
+    "w": [
+      "Dilin, kültürel değerleri gelecek kuşaklara taşıması",
+      "Dilin, edebi eserler aracılığıyla kültürü zenginleştirmesi",
+      "Kültürün her türlü değerini yaşatması",
+      "İnsanlar arasındaki anlaşmayı sağlaması"
+    ],
+    "e": "Dilbilimin konusu olması toplum hayatındaki yerini göstermez."
+  },
+  {
+    "id": "t2-3",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Bazı toplumlarda ölen kişinin etinin yenmesinin kişinin ölümsüzlüğü anlamına geldiği düşünülmüştür. Eti yiyen kişilerin de böylesi bir ölümsüzlüğe sahip olacağı bu toplumlarda savunulurken, pek çok toplum için böylesi bir davranış asla düşünülemez.<br><br>Buna göre kültürle ilgili olarak aşağıdakilerden hangisi söylenebilir?",
+    "a": "Toplumdan topluma değişim gösterir.",
+    "w": [
+      "Aynı toplumda zamanla değişim gösterir.",
+      "Kuşaktan kuşağa aktarılabilir özelliktedir.",
+      "Farklı çevrelerde aynı kültürel özelliklere rastlanabilir.",
+      "Kültürel unsurlar arasında etkileşim vardır."
+    ],
+    "e": "Aynı davranış her toplumda farklı karşılanır."
+  },
+  {
+    "id": "t2-4",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Dil ile kültür arasındaki münasebeti bilen bir kimse dili tek başına almaz. Zira dilde her kelimenin yazılış, ses, şekil ve manasını tayin eden tarih ve kültürdür. Yunus Emre’nin şiirlerinin dilini, yazıldığı devir ve çevreden ayrı ele alamazsınız. Zira o ağacın kökleri gelenek ile beraber, yetiştiği topraklara sımsıkı bağlıdır.<br><br>Bu parçada dilin hangi yönü vurgulanmak istenmiştir?",
+    "a": "Dil ile kültürün birbirine bağlı olduğu",
+    "w": [
+      "Dilin temelinin çok eskilere dayandığı",
+      "Her sanatçının toplumun kültürünü eserlerinde yansıttığı",
+      "Dilin tarihi gelişmelere açık olduğu",
+      "Dil sayesinde geniş bir bilgi birikiminin oluştuğu"
+    ],
+    "e": "Parça dil-kültür bağını vurgular."
+  },
+  {
+    "id": "t2-5",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "I. Mimari II. Dünya görüşü III. Gelenek<br><br>Yukarıdakilerden hangisi ya da hangileri maddi kültüre örnektir?",
+    "a": "Yalnız I",
+    "w": [
+      "I ve III",
+      "II ve III",
+      "I, II ve III",
+      "Yalnız III"
+    ],
+    "e": "Maddi kültür elle tutulur: mimari."
+  },
+  {
+    "id": "t2-6",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Dil, kültürün en büyük aktarıcısıdır. II.Dil, geçmişle günümüz, günümüzle gelecek arasında köprüdür. III. Dil, kültürü; kültür de dili şekillendirir. IV. Kültür ve dil, kimliğin en önemli belirleyicisidir. V. Dil ve kültür, değişik milletleri birbirine bağlayan değerler bütünüdür.<br><br>Yukarıdaki cümlelerden hangisi dil ve kültürün özelliklerinden değildir?",
+    "a": "V",
+    "w": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "e": "Ders anahtarı: milletleri bağlamak dil-kültür özelliği sayılmaz."
+  },
+  {
+    "id": "t2-7",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Tabular ve örtmece sözler, aşağıdaki durumlardan hangisinde ortaya çıkabilir?",
+    "a": "Kültürler bazı kavramların konuşulmasına izin vermediklerinde",
+    "w": [
+      "Tarihî bakımdan önemli dönüm noktalarında",
+      "Kültür değişmelerine bağlı olarak",
+      "Kültürel farklılıklar nedeniyle ortaya çıkan iletişim aksamalarında",
+      "Kültürel ögelerin sonraki nesillere taşınamaması durumunda"
+    ],
+    "e": "Konuşulması yasak kavramlar örtmeceyle anlatılır."
+  },
+  {
+    "id": "t2-8",
+    "d": "t",
+    "u": "Dil ve Kültür",
+    "q": "Dil ve toplum arasındaki ilişkiyle ilgili olarak, aşağıdakilerden hangisi söylenemez?",
+    "a": "Toplumsal bir olgu olarak dil kullanımı, cinsiyetten bağımsızdır.\"",
+    "w": [
+      "Dil, bilişsel olduğu kadar toplumsal da olan bir olgudur.",
+      "Toplumsal unsurların dil kullanımı üzerindeki etkilerini toplumdilbilim inceler.",
+      "Toplumsal kimliklerimiz konuşmamızı etkileyebilir.\"",
+      "Dillerde bireylerin eğitim, statü ve toplumsal rollerine, kültürel arka planlarına bağlı değişmeler doğaldır."
+    ],
+    "e": "Dil kullanımı cinsiyetten de etkilenir."
+  },
+  {
+    "id": "t4-1",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Türkçe köken bakımından aşağıdaki dil ailelerinden hangisine girer?",
+    "a": "Ural-Altay dil ailesi",
+    "w": [
+      "Bantu dil ailesi",
+      "Ana-Altay dil ailesi",
+      "Kafkas dil ailesi",
+      "Hint-Avrupa dil ailesi"
+    ],
+    "e": "Ders kitabına göre Ural-Altay."
+  },
+  {
+    "id": "t4-2",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdaki dil özelliklerinden hangisi Ural-Altay dillerinin benzerliklerinden biri değildir?",
+    "a": "Cümle kuruluşunda özne sonda yer alır.",
+    "w": [
+      "Bu dillerde gramatik cinsiyet yoktur.",
+      "Hepsi sondan eklemeli dillerdir.",
+      "Soru eki mevcuttur.",
+      "Sayı bildiren kelimelerden sonra çokluk eki kullanılmaz."
+    ],
+    "e": "Bu dillerde özne sonda değil, genellikle baştadır."
+  },
+  {
+    "id": "t4-3",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdaki dillerden hangisi Ural-Altay dillerinden biri değildir?",
+    "a": "Arapça",
+    "w": [
+      "Fince",
+      "Moğolca",
+      "Mançuca",
+      "Tunguzca"
+    ],
+    "e": "Arapça Hami-Sami ailesindendir."
+  },
+  {
+    "id": "t4-4",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdaki seçeneklerin hangisi aynı dil ailesinde yer alır?",
+    "a": "Bulgarca- İtalyanca",
+    "w": [
+      "Gürcüce-İspanyolca",
+      "Japonca- Çince",
+      "Fince-İngilizce",
+      "Türkçe-Macarca"
+    ],
+    "e": "Bulgarca ve İtalyanca Hint-Avrupa dilidir."
+  },
+  {
+    "id": "t4-5",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Mustafa Kemal Atatürk’ün Dil Devrimini yapma nedenleri arasında aşağıdakilerden hangisi gösterilemez?",
+    "a": "Türk kültürü ile Avrupa kültürü arasındaki farkı kapatmak.",
+    "w": [
+      "Milli his ile dil arasında bir bağ kurabilmek.",
+      "Yazı dili ile konuşma dili arasındaki açıklığı kapatmak.",
+      "Türk dilini millileştirmek.",
+      "Türkçeyi Osmanlıcanın pürüzlerinden temizlemek"
+    ],
+    "e": "Amaç Avrupa kültürüyle farkı kapatmak değildir."
+  },
+  {
+    "id": "t4-6",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "-Türk adının geçtiği ilk metindir. -Türkçenin yazılı en eski metinleri kabul edilir. -Türkçenin en eski yazılı nutuk örneğidir.<br><br>Bu özellikler aşağıdaki eserlerden hangisine ait olabilir?",
+    "a": "Orhun Abideleri",
+    "w": [
+      "Yenisey Yazıtları",
+      "Taryat Yazıtı",
+      "Karabalsagun Yazıtı",
+      "Şine Usu Yazıtı"
+    ],
+    "e": "Orhun Abideleri ilk nutuk örneğidir."
+  },
+  {
+    "id": "t4-7",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Türkçe, aşağıdaki dil kollarından hangisine bağlıdır?",
+    "a": "Altay dilleri kolu",
+    "w": [
+      "Ural dilleri kolu",
+      "Hint dilleri kolu",
+      "Tibet dilleri kolu",
+      "Hami dilleri kolu"
+    ],
+    "e": "Türkçe Altay koluna bağlıdır."
+  },
+  {
+    "id": "t4-8",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Türklerin en uzun süreli kullandıkları alfabe aşağıdakilerden hangisidir?",
+    "a": "Arap Alfabesi",
+    "w": [
+      "Latin Alfabesi",
+      "Grek Alfabesi",
+      "Kiril alfabesi",
+      "Köktürk Alfabesi"
+    ],
+    "e": "En uzun kullanılan Arap alfabesidir."
+  },
+  {
+    "id": "t4-9",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdakilerden hangisi Orhun Kitabelerinin tarihi açıdan önemini belirten özelliklerden birisi değildir?",
+    "a": "Hun tarihi ile ilgili bilgiler içermesi",
+    "w": [
+      "Türk adının geçtiği ilk yazılı belge olması",
+      "Göktürk alfabesi ile yazılmış olması",
+      "Siyasi bir beyanname olması",
+      "VII. yüzyılda yazılmış olması"
+    ],
+    "e": "Yazıtlar Hun değil Göktürk tarihini anlatır."
+  },
+  {
+    "id": "t4-10",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdaki seçeneklerin hangisi aynı dil ailesinde yer almaz?",
+    "a": "Ermenice-Arapça",
+    "w": [
+      "Hintçe-Farsça",
+      "Romence-İngilizce",
+      "İbranice-Aramca",
+      "Gürcüce-Çeçence"
+    ],
+    "e": "Ermenice Hint-Avrupa, Arapça Sami dilidir."
+  },
+  {
+    "id": "t4-11",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Muhakemetü’l-Lügateyn’in yazarı aşağıdakilerden hangisidir?",
+    "a": "Ali Şir Nevâyî",
+    "w": [
+      "Kaşgarlı Mahmut",
+      "Edip Ahmet Yükneki",
+      "Sekkâkî",
+      "Lütfî"
+    ],
+    "e": "Ali Şir Nevâyî Türkçeyi Farsçayla karşılaştırır."
+  },
+  {
+    "id": "t4-12",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Aşağıdakilerden hangisi Yeni Lisan Hareketinin temel prensiplerinden biri değildir?",
+    "a": "Öteki Türk lehçelerinden kelime almak",
+    "w": [
+      "Yazı dilini konuşma diline yaklaştırmak",
+      "Dilimizdeki Arapça ve Farsça gramer kurallarını kullanmamak",
+      "Tamlamaları, Türkçe kurallara göre yapmak",
+      "Yabancı kelimeleri Türkçedeki söylenişiyle yazmak"
+    ],
+    "e": "Yeni Lisan diğer lehçelerden sözcük almayı reddeder."
+  },
+  {
+    "id": "t4-13",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Yusuf Has Hacip tarafından manzum olarak yazılan eser; aklı, insanı, devleti ve adaleti temsil eden sembolik dört kişinin konuşturulması şeklinde oluşturulmuştur. Söz edilen eser aşağıdakilerden hangisidir?",
+    "a": "Kutadgu Bilig",
+    "w": [
+      "Atabetü’l Hakâyık",
+      "Nehcü’l Ferâdis",
+      "Divan-ı Hikmet",
+      "Divanü Lugati’t-Türk"
+    ],
+    "e": "Dört sembolik kişi Kutadgu Bilig’dedir."
+  },
+  {
+    "id": "t4-14",
+    "d": "t",
+    "u": "Dil Aileleri ve Tarih",
+    "q": "Kaşgarlı Mahmud tarafından yazılan eser Türk dilinin bilinen ilk sözlüğüdür. Eser Arap sözlükçülük geleneğine uygun olarak hazırlanmıştır. Halk edebiyatına ait ilk örnekler bu eserle onun tarafından derlenmiştir. Kaşgarlı’nın kelimeleri açıklarken verdiği örnekler hem Türklerin o zamanki yaşam tarzları hakkında hem de Türkçenin cümle yapısı konusunda bize önemli bir kaynaktır.<br><br>Sözü edilen eser aşağıdakilerden hangisidir?",
+    "a": "Divanü Lugati’t-Türk",
+    "w": [
+      "Divan-ı Hikmet",
+      "Nehcü’l Ferâdis",
+      "Atabetü’l Hakâyık",
+      "Kutadgu Bilig"
+    ],
+    "e": "İlk Türkçe sözlük."
+  },
+  {
+    "id": "t6-1",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Yukarıda tanımları verilen dilbilimsel terimler aşağıdakilerden hangisinde doğru sıralanmıştır?",
+    "a": "Şive-ağız-lehçe",
+    "w": [
+      "Ağız-şive-lehçe",
+      "Şive-lehçe-ağız",
+      "Lehçe-şive-ağız",
+      "Ağız-lehçe-şive"
+    ],
+    "e": "Şive yakın, ağız söyleyiş, lehçe en eski ayrılıktır."
+  },
+  {
+    "id": "t6-2",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki bilgilerden hangisi yanlıştır?",
+    "a": "İnsanların hangi dili öğreneceği genlerinde kodlanmıştır.",
+    "w": [
+      "İnsanoğlu yüzyıllar içerisinde gelişimini dile borçludur.",
+      "Dil ve kültür etkileşim içindedir.",
+      "Dili yok olan milletler çoğunlukla varlık sahnesinden silinir.",
+      "İletişim bakımından en gelişmiş sistem dildir."
+    ],
+    "e": "Dil genlerle değil toplumda öğrenilir."
+  },
+  {
+    "id": "t6-3",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki bilgilerden hangisi yanlıştır?",
+    "a": "Bilimin gelişmesi için dile ihtiyaç yoktur.",
+    "w": [
+      "Dil milleti millet yapan değerlerin başında gelir.",
+      "Dil olmasaydı toplumlar oluşamazdı.",
+      "Dil insanlar arasındaki en gelişmiş iletişim aracıdır.",
+      "Dil toplumların kültürünü yansıtır."
+    ],
+    "e": "Bilim dil olmadan gelişemez."
+  },
+  {
+    "id": "t6-4",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki bilgilerden hangisi yanlıştır?",
+    "a": "Türkçede bir hecede iki ünlü “ei, au” gibi yan yana bulunabilir.",
+    "w": [
+      "\"/c/ğ/l/m/n/r/v/z/\" ünsüzleri Türkçe kelimelerin başında bulunmaz.",
+      "İstisnası olmakla birlikte, Türkçe kökenli kelimelerin köklerinde aynı iki ünsüz bulunmaz.",
+      "Türkçe kökenli kelimelerde /ğ/ ünsüzü kelime sonunda kullanılacaksa sadece tek heceli kelimelerin sonunda kullanılabilir.",
+      "Türkçe kökenli kelimelerin başında ve sonunda üç ünlü yoktur."
+    ],
+    "e": "Türkçede bir hecede iki ünlü bulunmaz."
+  },
+  {
+    "id": "t6-5",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki ifadelerden hangisi yanlıştır?",
+    "a": "İnsanın hangi dili öğreneceği doğmadan önce bellidir.",
+    "w": [
+      "Toplum olmadan dil olmaz.",
+      "Dil ancak bir toplum içerisinde öğrenilir.",
+      "Topluma uyum dil aracılığıyla olur.",
+      "Cümlelerin değişik edalarla kazandıkları anlamları içinde bulunduğumuz toplumdan öğreniriz."
+    ],
+    "e": "Ana dili doğuştan belli değildir."
+  },
+  {
+    "id": "t6-6",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki kelimelerden hangisi kalın-yuvarlak ünlülerden oluşmaktadır?",
+    "a": "okul",
+    "w": [
+      "dolap",
+      "bina",
+      "kitap",
+      "defter"
+    ],
+    "e": "o ve u kalın-yuvarlaktır."
+  },
+  {
+    "id": "t6-7",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki kelimelerden hangisi sert ünsüzlerden oluşmaktadır?",
+    "a": "peçete",
+    "w": [
+      "kâğıt",
+      "gardırop",
+      "defter",
+      "mendil"
+    ],
+    "e": "p, ç, t sert ünsüzdür."
+  },
+  {
+    "id": "t6-8",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki kelimelerden hangisi Türkçe kökenlidir?",
+    "a": "baş",
+    "w": [
+      "menfaat",
+      "şampuan",
+      "kubbe",
+      "plan"
+    ],
+    "e": "Baş Türkçe kökenlidir."
+  },
+  {
+    "id": "t6-9",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki kelimelerden hangisi Türkçe kökenlidir?",
+    "a": "ana",
+    "w": [
+      "kubbe",
+      "aktör",
+      "jandarma",
+      "arkeolog"
+    ],
+    "e": "Ana Türkçe kökenlidir."
+  },
+  {
+    "id": "t6-10",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki kelimelerden hangisi yuvarlak, ince ünlülerden oluşur?",
+    "a": "öykü",
+    "w": [
+      "odun",
+      "ümit",
+      "ağız",
+      "elbise"
+    ],
+    "e": "ö ve ü ince-yuvarlaktır."
+  },
+  {
+    "id": "t6-11",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdaki seçeneklerin hangisinde köken ve yapı bakımından Türkçenin içinde bulunduğu dil grupları doğru olarak verilmiştir?",
+    "a": "Ural-Altay Dil Grubu-Eklemeli (Bitişken) Diller",
+    "w": [
+      "Ural-Altay Dil Grubu- Tek Heceli (Yalınlayan) Diller",
+      "Hint-Avrupa Dil Ailesi- Çekimli (Bükümlü) Diller",
+      "Hami-Sami Dil Ailesi- Eklemeli (Bitişken) Diller",
+      "Hami-Sami Dil Ailesi- Çekimli (Bükümlü) Diller"
+    ],
+    "e": "Türkçe Ural-Altay, eklemeli dildir."
+  },
+  {
+    "id": "t6-12",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi büyük ünlü uyumuna uymamaktadır?",
+    "a": "Bilgisayar",
+    "w": [
+      "Masa",
+      "Laboratuvar",
+      "Süpürge",
+      "Motor"
+    ],
+    "e": "⚠️ Anahtar A; Laboratuvar ve Motor da uyuma uymaz."
+  },
+  {
+    "id": "t6-13",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi dil bilgisinin bölümlerinden biri değildir?",
+    "a": "Sanat bilgisi",
+    "w": [
+      "Ses bilgisi",
+      "Şekil bilgisi",
+      "Köken bilgisi",
+      "Anlam bilgisi"
+    ],
+    "e": "Sanat bilgisi dil bilgisi bölümü değildir."
+  },
+  {
+    "id": "t6-14",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi dilin değişmesine sebep olan unsurlardan biri değildir?",
+    "a": "Aile içi sıkıntılar",
+    "w": [
+      "Savaş ve istilalar",
+      "Politik değişmeler",
+      "Din değiştirmeler",
+      "Ekonomik ilerlemeler"
+    ],
+    "e": "Aile içi sıkıntı dili değiştirmez."
+  },
+  {
+    "id": "t6-15",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi dilin özelliklerinden değildir?",
+    "a": "Dil değişmeyen bir varlıktır.",
+    "w": [
+      "Dil doğal bir varlıktır.",
+      "Dil Öğrenilen ve edinilen bir yetenektir.",
+      "Dil tarihsel ve süreklidir.",
+      "Dil toplumsaldır."
+    ],
+    "e": "Dil canlıdır, değişir."
+  },
+  {
+    "id": "t6-16",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi eklemeli dil değildir?",
+    "a": "Çince",
+    "w": [
+      "Türkçe",
+      "Japonca",
+      "Fince",
+      "Macarca"
+    ],
+    "e": "Çince tek hecelidir."
+  },
+  {
+    "id": "t6-17",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Eski Türkçe dönemine dâhildir?",
+    "a": "Uygur Türkçesi",
+    "w": [
+      "Azeri Türkçesi",
+      "Kumuk Türkçesi",
+      "Nogay Türkçesi",
+      "Çuvaş Türkçesi"
+    ],
+    "e": "Eski Türkçe: Göktürk ve Uygur."
+  },
+  {
+    "id": "t6-18",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Güney-Batı (Oğuz) Türkçesinin bugünkü şivelerinden değildir?",
+    "a": "Yakut Türkçesi",
+    "w": [
+      "Türkiye Türkçesi",
+      "Azerî Türkçesi",
+      "Gagavuz Türkçesi",
+      "Türkmen Türkçesi"
+    ],
+    "e": "Yakutça Oğuz şivesi değil, lehçedir."
+  },
+  {
+    "id": "t6-19",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Karahanlı Türkçesi dönemi eserlerinden değildir?",
+    "a": "Hüsrev ü Şirin",
+    "w": [
+      "Kutadgu Bilig",
+      "Divanü Lugati’t-Türk",
+      "Atabetü’l Hakayık",
+      "Satır Arası Kur’an Tercümeleri"
+    ],
+    "e": "Hüsrev ü Şirin Karahanlı eseri değildir."
+  },
+  {
+    "id": "t6-20",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi köken bakımından Hami-Sami dil ailesinden değildir?",
+    "a": "Dağıstan Dilleri",
+    "w": [
+      "Sami Dilleri",
+      "Kuşî Dilleri",
+      "Berberî Dilleri",
+      "Eski Mısır Dili"
+    ],
+    "e": "Dağıstan dilleri Kafkas ailesindendir."
+  },
+  {
+    "id": "t6-21",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi kültürün özelliklerinden biri değildir?",
+    "a": "Kültür değiştirilemez.",
+    "w": [
+      "Her toplumun kendine özgü kültürü vardır.",
+      "Zaman içerisinde değişebilir.",
+      "Kurallar sistemidir.",
+      "Kültür ögeleri arasında bir ahenk mevcuttur."
+    ],
+    "e": "Kültür zamanla değişir."
+  },
+  {
+    "id": "t6-22",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Türkçe bir kelimedir?",
+    "a": "Yaşam",
+    "w": [
+      "Grup",
+      "Cüzdan",
+      "Motor",
+      "Jurnal"
+    ],
+    "e": "Yaşam Türkçe kökenlidir."
+  },
+  {
+    "id": "t6-23",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Türkçenin şivelerine örnek olarak verilebilir?",
+    "a": "Özbekçe",
+    "w": [
+      "Yakutça",
+      "Trabzon",
+      "Çuvaşça",
+      "Antakya"
+    ],
+    "e": "Özbekçe şivedir."
+  },
+  {
+    "id": "t6-24",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Türklerin kullandığı ikinci alfabedir?",
+    "a": "Uygur",
+    "w": [
+      "Kiril",
+      "Latin",
+      "Göktürk",
+      "Arap"
+    ],
+    "e": "İkinci alfabe Uygur’dur."
+  },
+  {
+    "id": "t6-25",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Türklerin kullandığı ilk alfabedir?",
+    "a": "Göktürk",
+    "w": [
+      "Uygur",
+      "Kiril",
+      "Latin",
+      "Arap"
+    ],
+    "e": "İlk alfabe Göktürk’tür."
+  },
+  {
+    "id": "t6-26",
+    "d": "t",
+    "u": "Dil Bilgisi",
+    "q": "Aşağıdakilerden hangisi Türklerin kullandığı milli alfabedir?",
+    "a": "Uygur alfabesi",
+    "w": [
+      "Arap alfabesi",
+      "Kiril alfabesi",
+      "Latin alfabesi",
+      "Fenike alfabesi"
+    ],
+    "e": "Ders anahtarında millî alfabe Uygur’dur."
+  },
+  {
+    "id": "t7-1",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisi Uygur Türkçesi eserlerinden değildir?",
+    "a": "Muhabbetname",
+    "w": [
+      "Altun Yaruk",
+      "Sekiz Yükmek",
+      "Irk Bitig",
+      "Kalyanamkara ve Papamkara Hikayesi"
+    ],
+    "e": "Muhabbetname Harezmî’nin eseridir."
+  },
+  {
+    "id": "t7-2",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisi yapı bakımından Türkçenin de içinde bulunduğu dil grubunda yer almaz?",
+    "a": "Almanca",
+    "w": [
+      "Moğolca",
+      "Mançuca",
+      "Tunguzca",
+      "Korece"
+    ],
+    "e": "Almanca çekimli dildir."
+  },
+  {
+    "id": "t7-3",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisi yazı dilinin özelliklerinden biri değildir?",
+    "a": "Bütünlük amaçlanmaz.",
+    "w": [
+      "Ön hazırlık gerektirir.",
+      "Sağlam bir dil örgüsü vardır.",
+      "Yoğunluk gerektirir.",
+      "İlgi çekmelidir."
+    ],
+    "e": "Yazı dilinde bütünlük amaçlanır."
+  },
+  {
+    "id": "t7-4",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisi, Batı Türkçesinin çağdaş dönemi içinde yer almaz?",
+    "a": "Özbek Türkçesi",
+    "w": [
+      "Türkiye Türkçesi",
+      "Azeri Türkçesi",
+      "Gagavuz Türkçesi",
+      "Türkmen Türkçesi"
+    ],
+    "e": "Özbekçe Doğu Türkçesindendir."
+  },
+  {
+    "id": "t7-5",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisinde bir bilgi yanlışı vardır?",
+    "a": "Osmanlı Türkçesi, Batı Türkçesinin tek koludur.",
+    "w": [
+      "Osmanlı Türkçesi, 15.yy. ile 20.yy. arasındaki dönemdir.",
+      "Osmanlı Türkçesinden sonra Türkiye Türkçesi başlamaktadır.",
+      "Şikâyetname, Hüsn ü Aşk, Seyahatname gibi eserler Osmanlı Türkçesi dönemi içinde verilmiştir.",
+      "Osmanlı Türkçesi döneminde dilimize çok sayıda Arapça ve Farsça sözcük girmiştir."
+    ],
+    "e": "Batı Türkçesinin tek kolu değildir."
+  },
+  {
+    "id": "t7-6",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisinde sadece düz ünlüler yer almaktadır?",
+    "a": "Kayıkçı",
+    "w": [
+      "Şömine",
+      "Kütüphane",
+      "Hürriyet",
+      "Monoton"
+    ],
+    "e": "a ve ı düz ünlüdür."
+  },
+  {
+    "id": "t7-7",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisinde Türklerin kullandığı alfabeler sırasıyla doğru verilmiştir?",
+    "a": "Göktürk-Uygur-Arap-Kiril-Latin",
+    "w": [
+      "Uygur-Göktürk-Arap-Kiril-Latin",
+      "Kiril-Göktürk-Uygur-Arap-Latin",
+      "Arap-Kiril-Göktürk-Uygur-Latin",
+      "Göktürk-Kiril-Uygur-Arap-Latin"
+    ],
+    "e": "Göktürk, Uygur, Arap, Kiril, Latin."
+  },
+  {
+    "id": "t7-8",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerden hangisinde yalnızca düz ünlüler yer almaktadır?",
+    "a": "Kitapçılık",
+    "w": [
+      "Yurttaşlık",
+      "Suçluluk",
+      "Köşeler",
+      "Sorgulama"
+    ],
+    "e": "i, a, ı düz ünlüdür."
+  },
+  {
+    "id": "t7-9",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Aşağıdakilerin hangisinde düz ünlüler doğru olarak verilmiştir?",
+    "a": "a, e, ı, i",
+    "w": [
+      "a, e, o, ö",
+      "ı, i, u, ü",
+      "o, ö, u, ü",
+      "a, e, u, ü"
+    ],
+    "e": "Düz ünlüler a, e, ı, i."
+  },
+  {
+    "id": "t7-10",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Atabetü'l Hakayık ve Kutadgu Bilig adlı eserler hangi alfabeyle kaleme alınmıştır?",
+    "a": "Uygur Alfabesi",
+    "w": [
+      "Arap Alfabesi",
+      "Kiril Alfabesi",
+      "Göktürk Alfabesi",
+      "Latin Alfabesi"
+    ],
+    "e": "⚠️ Anahtar Uygur; nüshaları Arap harfli de vardır, hocanın notuna bak."
+  },
+  {
+    "id": "t7-11",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Bir dilin ses, şekil ve kelime yönünden büyük ayrılıklar gösteren, en eskiden ayrılmış kolu aşağıdakilerden hangisidir?",
+    "a": "Lehçe",
+    "w": [
+      "Şive",
+      "Ağız",
+      "Lisan",
+      "Kültür dili"
+    ],
+    "e": "Lehçe en eski ve büyük ayrılıktır."
+  },
+  {
+    "id": "t7-12",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Bir ülkede konuşulan ... herhangi biri, değişik sebeplerde yaygınlaşarak o ülkenin ortak dili olur ve o ülkedeki ... dili hâline gelir.<br><br>bu cümlede boş bırakılan yerlere aşağıdakilerden hangisi gelmelidir?",
+    "a": "ağızlardan-yazı",
+    "w": [
+      "yazı-şivelerden",
+      "dillerden-ağız",
+      "yazılardan-konuşma",
+      "seslerden-konuşma"
+    ],
+    "e": "Bir ağız yazı dili olur."
+  },
+  {
+    "id": "t7-13",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Codex Cumanicus aşağıdaki dönemlerden hangisine ait bir eserdir?",
+    "a": "Kuzey-Kıpçak Türkçesi",
+    "w": [
+      "Doğu Türkçesi",
+      "Osmanlı Türkçesi",
+      "Eski Anadolu Türkçesi",
+      "Türkiye Türkçesi"
+    ],
+    "e": "Kuzey-Kıpçak eseridir."
+  },
+  {
+    "id": "t7-14",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Dil bilgisinin kelimelerin anlamını inceleyen bölümü aşağıdakilerden hangisidir?",
+    "a": "Anlam bilgisi (semantik)",
+    "w": [
+      "Fonetik (ses bilgisi)",
+      "Köken bilgisi (etimoloji)",
+      "Şekil bilgisi (morfoloji)",
+      "Cümle bilgisi (sentaks)"
+    ],
+    "e": "Anlamı semantik inceler."
+  },
+  {
+    "id": "t7-15",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Dil bilgisinin kelimelerin kök ve eklerinin yapısını ve fonksiyonunu inceleyen bölümü aşağıdakilerden hangisidir?",
+    "a": "Şekil bilgisi (morfoloji)",
+    "w": [
+      "Fonetik (ses bilgisi)",
+      "Köken bilgisi (etimoloji)",
+      "Anlam bilgisi (semantik)",
+      "Cümle bilgisi (sentaks)"
+    ],
+    "e": "Kök ve ekleri morfoloji inceler."
+  },
+  {
+    "id": "t7-16",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Dil ve kültürle ilgili aşağıdakilerden hangisi yanlıştır?",
+    "a": "İnsanın dili üzerinde bir etkisi yoktur, dil tamamen kendi kendine şekillenir.",
+    "w": [
+      "Dil, insan yaşamını anlamlandıran ve onu sosyal bir varlık olmasını sağlayan biricik araçtır.",
+      "Bir toplumun yaşadığı coğrafya ve dili arasında doğrudan bir bağlantı vardır.",
+      "Dil ve kültür birbirini besleyen, şekillendiren, tamamlayan bir ilişki içindedir.",
+      "Dünyadaki en ilkel toplumların dilinden ve kültüründen söz etmek mümkündür."
+    ],
+    "e": "İnsan dili etkiler."
+  },
+  {
+    "id": "t7-17",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Dil-kültür ilişkisi için aşağıdakilerden hangisi söylenemez?",
+    "a": "Dildeki kelime sayısı ve çeşitliliği ile kültürün ilişkisi yoktur.",
+    "w": [
+      "Dil, kültürün taşıyıcısıdır.",
+      "Kültür, dilin basleyicisi ve koruyucusudur.",
+      "Bir toplumun kültürüne bakarak dili hakkında çıkarımlarda bulunabiliriz.",
+      "Kültür ve dil, millî kimliğin oluşmasında etkilidir."
+    ],
+    "e": "Sözcük çeşitliliği kültürle ilgilidir."
+  },
+  {
+    "id": "t7-18",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Dildeki seslerin doğadaki seslerin yansımasından olduğunu savunan görüşün adı nedir?",
+    "a": "Yansıma Teorisi",
+    "w": [
+      "Her Şeyin Teorisi",
+      "Güneş-Dil Teorisi",
+      "Ünlem Teorisi",
+      "Doğa Teorisi"
+    ],
+    "e": "Yansıma teorisi doğa seslerine dayanır."
+  },
+  {
+    "id": "t7-19",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Eski Türkçe devresinde hangi alfabeler ile eserler verilmiştir?",
+    "a": "Göktürk alfabesi-Uygur alfabesi",
+    "w": [
+      "Arap alfabesi-Uygur alfabesi",
+      "Arap alfabesi-Göktürk alfabesi",
+      "Arap alfabesi-Lâtin alfabesi",
+      "Kiril alfabesi-Göktürk alfabesi"
+    ],
+    "e": "Göktürk ve Uygur alfabeleri."
+  },
+  {
+    "id": "t7-20",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Eski Türkçe dönemi ile ilgili olarak aşağıdakilerden hangisi söylenemez?",
+    "a": "Bu dönemde, yabancı dillerin Türkçeye etkisi fazladır.",
+    "w": [
+      "Köktürk, Uygur ve Karahanlı Türkçesi dönemlerini de içine almaktadır.",
+      "Türkçenin bilinen ilk yazılı ürünlerini bu dönemde verilmiştir.",
+      "Türkçenin metinlerle takip edilebilen ilk dönemidir.",
+      "VI-XIII. yy. arasını kapsamaktadır."
+    ],
+    "e": "Yabancı etki bu dönemde azdır."
+  },
+  {
+    "id": "t7-21",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "İlk Türk-İslam yazılı edebi eserlerini kim vermiştir?",
+    "a": "Karahanlılar",
+    "w": [
+      "Göktürkler",
+      "Uygurlar",
+      "Özbekler",
+      "Kazaklar"
+    ],
+    "e": "İlk İslami eserler Karahanlılarındır."
+  },
+  {
+    "id": "t7-22",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Türk yazı dilinin ilk eseri aşağıdakilerden hangisidir?",
+    "a": "Orhun Yazıtları",
+    "w": [
+      "Atabetü’l Hakayık",
+      "Muhakemetü’l Lugateyn",
+      "Nehcü’l Feradis",
+      "Irk Bitig"
+    ],
+    "e": "Orhun Yazıtları."
+  },
+  {
+    "id": "t7-23",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Türkçe kökenli kelimelerin kökünde aynı iki ünsüz yan yana bulunmaz fakat bazı kelimelerde bu kuralın istisnası görülebilir.<br><br>Aşağıdaki sözcüklerden hangisi bu istisnaya bir örnektir?",
+    "a": "Anne",
+    "w": [
+      "Hürriyet",
+      "Millet",
+      "Zerre",
+      "Dükkân"
+    ],
+    "e": "Anne aslında ana’dır."
+  },
+  {
+    "id": "t7-24",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "Ülkemizde kullanılan yazı dili aşağıdaki ağızlardan hangisi esas alınarak oluşturulmuştur?",
+    "a": "İstanbul ağzı",
+    "w": [
+      "Iğdır ağzı",
+      "Ankara ağzı",
+      "İzmir ağzı",
+      "Balıkesir ağzı"
+    ],
+    "e": "Yazı dili İstanbul ağzına dayanır."
+  },
+  {
+    "id": "t7-25",
+    "d": "t",
+    "u": "Türk Dili Tarihi",
+    "q": "“Her dilin tarihinde kimi gelişim aşamaları ve evreleri görülür. Kimi sözcüklerin yerini yeni sözcükler alır. Bu, toplumun kültürel değişiminin dil üzerindeki doğal etkisidir.”<br><br>Bu yargı, aşağıdaki dile ait özelliklerden hangisiyle açıklanır?",
+    "a": "Canlı bir varlık olması",
+    "w": [
+      "Toplumsal bir kurum olması",
+      "Ortak anlaşma aracı olması",
+      "Ulusal bir kurum olması",
+      "Bir işaretler sistemi olması"
+    ],
+    "e": "Değişim dilin canlı olduğunu gösterir."
+  },
+  {
+    "id": "t8-1",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Bu acı öyle ki insanı olgunlaştırıyor. Sabır gücünü artırıyor. Şükretmeyi sağlıyor, gönlü genişletiyor. Öyle genişliyor ki gönül, aşkın gücü acıyı yeniyor.<br><br>Yukarıdaki parçada aşağıdaki ses olaylarından hangisi yoktur?",
+    "a": "Ulama",
+    "w": [
+      "Ünlü düşmesi",
+      "Ünsüz sertleşmesi",
+      "Ünlü daralması",
+      "Ünsüz yumuşaması"
+    ],
+    "e": "⚠️ Anahtar C; parçada ulama var gibi görünüyor, B daha uygun olabilir. Hocaya sor."
+  },
+  {
+    "id": "t8-2",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Aşağıdaki kelimelerden hangisi küçük ünlü uyumuna uymaz?",
+    "a": "kavun",
+    "w": [
+      "öğretici",
+      "karanlık",
+      "sevgili",
+      "örtülü"
+    ],
+    "e": "Kavun: a’dan sonra u gelmez."
+  },
+  {
+    "id": "t8-3",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Sonunda süreksiz sert ünsüzlerden ( p, ç, t, k) biri bulunan sözcük, ünlü ile başlayan bir ek aldığında sondaki sert ses yumuşar.<br><br>Aşağıdaki sözcüklerden hangisi bu kurala uymaz?",
+    "a": "Koç",
+    "w": [
+      "Araç",
+      "Tabak",
+      "Söğüt",
+      "Dolap"
+    ],
+    "e": "Koç yumuşamaz: koçu."
+  },
+  {
+    "id": "t8-4",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Türkçe asıllı kelimelerin köklerinde aynı iki ünsüz yan yana bulunmaz. Ancak bazı sözcükler bu kurala ters düşer. Bu kelimeler sonradan bu şekle gelmişlerdir. İlk yapılarında ikiz ünsüz yoktur.<br><br>Aşağıdaki sözcüklerden hangisi bu istisnaya bir örnektir?",
+    "a": "Elli",
+    "w": [
+      "Bakkal",
+      "Millet",
+      "Dükkân",
+      "Kubbe"
+    ],
+    "e": "Elli aslında elig’dir."
+  },
+  {
+    "id": "t8-5",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Türkçe ile ilgili aşağıda verilen bilgilerden hangisi yanlıştır?",
+    "a": "Türkçe kelimelerde t sesi yalnızca yabancı dillerden giren kelimelerde bulunur.",
+    "w": [
+      "Türkçe asıllı kelimelerin köklerinde aynı iki ünsüz yan yana bulunmaz.",
+      "Türkçe kelimelerde f sesi bulunmaz.",
+      "Türkçede her ünsüz tek harfle gösterilir.",
+      "Türkçede iki ünlü yan yana bulunmaz."
+    ],
+    "e": "t sesi Türkçe sözcüklerde de vardır."
+  },
+  {
+    "id": "t8-6",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Türkçenin ses özellikleri dikkate alındığında, aşağıdakilerden hangisi yabancı kökenli bir sözcüktür?",
+    "a": "Şiir",
+    "w": [
+      "Öğretmen",
+      "Su",
+      "Işık",
+      "Bilgi"
+    ],
+    "e": "Yan yana iki ünlü yabancılık belirtisidir."
+  },
+  {
+    "id": "t8-7",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Aşağıdaki seçeneklerin hangisinde yalnızca düz ünlülerin bulunduğu bir sözcük vardır?",
+    "a": "Nihayet",
+    "w": [
+      "Mitoloji",
+      "Çipura",
+      "Manto",
+      "Kupa"
+    ],
+    "e": "i, a, e düz ünlüdür."
+  },
+  {
+    "id": "t8-8",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Aşağıdaki sözcüklerden hangisinde bir ‘ünlü daralması’ vardır?",
+    "a": "Bilmiyor.",
+    "w": [
+      "Yapmadı.",
+      "Gülecek.",
+      "Sen misin?",
+      "Alır."
+    ],
+    "e": "Bil-me-yor → bilmiyor."
+  },
+  {
+    "id": "t8-9",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "‘kavuşak > kavşak’ örneğindekine benzer ses olayı aşağıdaki seçeneklerden hangisinde vardır?",
+    "a": "Yanlış",
+    "w": [
+      "Urumeli",
+      "İstasyon",
+      "Grev",
+      "Şükür"
+    ],
+    "e": "Yanılış → yanlış."
+  },
+  {
+    "id": "t8-10",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Aşağıdaki kelimelerin hangisinde dudak uyumu (düzlük-yuvarlaklık uyumu) bulunmaz?",
+    "a": "balon",
+    "w": [
+      "yüklemek",
+      "çıtırdamak",
+      "çiçek",
+      "börekçi"
+    ],
+    "e": "Balon: a’dan sonra o gelmez."
+  },
+  {
+    "id": "t8-11",
+    "d": "t",
+    "u": "Ses Olayları",
+    "q": "Aşağıdaki kelimelerden hangisi göçüşme ses olayı bulunmamaktadır?",
+    "a": "sarımsak",
+    "w": [
+      "kiprik",
+      "eşki",
+      "körpü",
+      "çölmek"
+    ],
+    "e": "Ders anahtarında sarımsakta göçüşme yoktur."
+  },
+  {
+    "id": "t9-1",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Aşağıdakilerden hangisi dilekçe ile ilgili yanlış bir bilgidir?",
+    "a": "Yazma nedeni ayrıntılı anlatılır.",
+    "w": [
+      "Adres sol alt köşeye yazılır.",
+      "Beyaz ve çizgisiz bir kâğıda yazılır.",
+      "Kısaltma yapılmadan kurum adı yazılır.",
+      "Tarih sağ alt veya sağ üst köşede belirtilir."
+    ],
+    "e": "Neden kısa ve öz yazılır."
+  },
+  {
+    "id": "t9-2",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Aşağıdakilerden hangisi dilekçe yazımında dikkat edilmesi gereken kurallardan biri değildir?",
+    "a": "Tarih sol üst köşeye isim ve soy isim sağ alt köşeye yazılır.",
+    "w": [
+      "Dilekçenin verileceği makamın adı ve yeri kâğıdın üst kısmı ortalanarak yazılır.",
+      "Makam ve yer adını oluşturan kelimelerin tamamı ya da ilk harfleri büyük yazılır.",
+      "Sol alt köşeye dilekçeyi verenin açık adresi yazılır.",
+      "Dilekçe, ‘‘Gereğini arz ederim’’ ifadesiyle tamamlanır."
+    ],
+    "e": "Tarih sol üste yazılmaz."
+  },
+  {
+    "id": "t9-3",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Aşağıdakilerden hangisi ağızların (diyalekt) özelliklerinden biri değildir?",
+    "a": "Yazılı gelenekleri vardır.",
+    "w": [
+      "Resmî ortamlarda kullanımı genellikle tercih edilmez.",
+      "Okullarda öğretilmez.",
+      "İletişim alanı sınırlıdır.",
+      "Üst sistem durumundaki bir standart dile bağlıdır."
+    ],
+    "e": "Ağızların yazılı geleneği yoktur."
+  },
+  {
+    "id": "t9-4",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Atalarımızın uzun denemelere dayanan yargılarını genel kural, bilgece düşünce ya da öğüt olarak düstur haline getiren ve kalıplaşmış biçimleri bulunan, herkesçe benimsenmiş özlü sözlere……………………. denir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
+    "a": "Atasözü",
+    "w": [
+      "Deyim",
+      "Argo",
+      "Ağız",
+      "Terim"
+    ],
+    "e": "Atasözü öğüt verir."
+  },
+  {
+    "id": "t9-5",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Aşağıdaki atasözlerinden hangisi diğerlerinden farklı bir kural ve düsturu anlatmaktadır?",
+    "a": "Bir fincan kahvenin kırk yıl hatırı var.",
+    "w": [
+      "Emek olmadan yemek olmaz.",
+      "İşleyen demir ışıldar.",
+      "Lafla peynir gemisi yürümez.",
+      "Taşıma su ile değirmen dönmez."
+    ],
+    "e": "Diğerleri emek, bu söz vefa anlatır."
+  },
+  {
+    "id": "t9-6",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Ayağın taşa değmesin, su gibi aziz olasın, el öpenlerin çok olsun, Allah muradını versin.” gibi ifadeler aşağıdakilerden hangisine bir örnektir?",
+    "a": "Dua-beddua",
+    "w": [
+      "Atasözü",
+      "Deyim",
+      "Argo",
+      "Kalıp söz"
+    ],
+    "e": "İyi dilek sözleri duadır."
+  },
+  {
+    "id": "t9-7",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Bir terimi kaynak dilden erek dile yazılışını, yapısını ve/veya fonolojisini muhafaza ederek aktarmaya ………………….. denir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
+    "a": "Ödünçleme",
+    "w": [
+      "Atasözü",
+      "Kalıp söz",
+      "Terim",
+      "Argo ……………….."
+    ],
+    "e": "Ödünçleme: yabancı sözü aktarma."
+  },
+  {
+    "id": "t9-8",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "kısa ve kalıp sözlerden oluşmakla birlikte, konuşmayı süsleyici, duyguları belirtici ve anlatımı güçlendirici ifadelerden oluşur. Genellikle isteği belirten bir kelime ile tamamlanır ve bunun sonucunda duygular daha etkili bir biçimde belirtilir.<br><br>Yukarıdaki cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
+    "a": "Alkış",
+    "w": [
+      "Atasözü",
+      "Deyim",
+      "Kargış",
+      "Argo"
+    ],
+    "e": "Alkış iyi dilek sözüdür."
+  },
+  {
+    "id": "t9-9",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Aşağıdakilerden hangisi deyimlerin özelliklerinden biri değildir?",
+    "a": "Bir deyimi oluşturan sözcüklerin yerleri değişebilir.",
+    "w": [
+      "Genellikle gerçek anlamından ayrı bir anlam belirtir.",
+      "Kalıplaşmış kelime öbekleridir.",
+      "Kısa ve özlü ifade araçlarıdır.",
+      "Anlam açısından bir bütün olarak değerlendirilmelidir."
+    ],
+    "e": "Deyimde sözcük yeri değişmez."
+  },
+  {
+    "id": "t9-10",
+    "d": "t",
+    "u": "Dilekçe ve Söz Türleri",
+    "q": "Toplumda belli bir sosyal sınıfa mensup olanların, daha çok toplum dışı olarak algılanan ve damgalanmış grupların, toplumun diğer kesimlerinden ayrılmak veya gizlenmek iç- güdüsüyle oluşturdukları konuşma sistemine ne ad verilir?",
+    "a": "Argo",
+    "w": [
+      "Ağız",
+      "Lehçe",
+      "Şive",
+      "İlişki sözleri"
+    ],
+    "e": "Argo gizlenme amaçlı özel dildir."
+  },
+  {
+    "id": "t14-1",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "I. Kulak verki havasında bahçemizin II. Gök maviliğinden, dal yeşilliğinden III. Bir türkü söylenmede kendiliğinden IV. Nasıl dinlersen öyle, şen veya hazin V. Dinledikçe ömrün artar, öyle güzel!<br><br>Numaralanmış dizelerin hangisinde bir yazım yanlışı vardır?",
+    "a": "I",
+    "w": [
+      "II",
+      "III",
+      "IV",
+      "V"
+    ],
+    "e": "Verki: ki ayrı yazılır."
+  },
+  {
+    "id": "t14-2",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki altı çizili sözcüklerden hangisi terim anlamıyla kullanılmamıştır?<br><small>Altı çizili: A ölçüsünü, B köklerini, C açı, D masasının, E kanal</small>",
+    "a": "Akşam, üzerinde yemek yediğimiz yemek masasının tam ortasında güzel bir çiçek vardı.",
+    "w": [
+      "Öğrenciler, içinde yabancı sözcüklerin yer aldığı şiirlerin ölçüsünü bulmakta zorlanıyor.",
+      "Öğretmen, Türkçe dersinde çekim ya da yapım eki almış sözcüklerin köklerini buldurdu.",
+      "Bugün örneklerden hareketle işlediğimiz açı konusunu çok iyi anladım.",
+      "Annem de kardeşim de yarın kanal tedavisi için dişçiye gidecekmiş."
+    ],
+    "e": "Yemek masası terim değildir."
+  },
+  {
+    "id": "t14-3",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki atasözlerinin hangisinde parantezle boş bırakılan yere iki nokta (:) işareti konulmalıdır?",
+    "a": "Sana vereyim bir öğüt ( ) Kendi ununu kendin öğüt.",
+    "w": [
+      "Kimi köprü bulamaz geçmeye ( ) kimi su bulamaz içmeye.",
+      "Varsa pulun, herkes kulun ( ) yoksa pulun, dardır yolun.",
+      "Çanakta balın olsun ( ) Yemen'den arı gelir.",
+      "Satılık ziftin olsun ( ) Selanik'ten kel gelir."
+    ],
+    "e": "Açıklama öncesi iki nokta."
+  },
+  {
+    "id": "t14-4",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerde altı çizili sözcüklerden hangisi gerçek anlamında kullanılmıştır?<br><small>Altı çizili: A burnu, B kolunu, C el, D gövdesini, E yüz</small>",
+    "a": "İri, hantal gövdesini zorlukla sürüklüyor gibiydi.",
+    "w": [
+      "Ayağında burnu aşınmış eski bir kundura vardı.",
+      "Dikiş makinesinin kolunu koparacakmış gibi çeviriyordu.",
+      "Çok uzaklardan atıldığı belli iki el silah sesi duyuldu.",
+      "Ninem yorganımıza kırımızı çiçekli basma bir yüz geçirdi."
+    ],
+    "e": "Gövde gerçek anlamda."
+  },
+  {
+    "id": "t14-5",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerden hangisinde altı çizili sözcük nicel anlamda kullanılmamıştır?<br><small>Altı çizili: A ılık, B sıcak, C geniş, D ağır, E küçük</small>",
+    "a": "Geniş düşünürsen hoşgörünün insan için vazgeçilmez olduğunu anlarsın.",
+    "w": [
+      "Ilık bir duş alırsan kendine gelirsin; ama yine de bazı şeyleri oluruna bırakmayı öğrenmelisin.",
+      "Sıcak bir yaz gününde nerede tatil yapılacağını iyi bilirim ben de.",
+      "Sırtındaki ağır çantayla yürümekte gerçekten zorlanıyordu.",
+      "Küçük bir tabağın içine doldurduğun onca yemekle zayıflayabileceğini mi zannediyorsun?"
+    ],
+    "e": "Geniş düşünmek niteldir."
+  },
+  {
+    "id": "t14-6",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerden hangisinde zıt anlamlı kelimeler bir arada verilmemiştir?",
+    "a": "Bu romanda iyi ve güzel bir arada verilmiştir.",
+    "w": [
+      "Sana çirkin dediler düşmanı oldum güzelin.",
+      "Kışın soğuğunu yaşadıkça yazın sıcağını arar oldum.",
+      "Aşağı tükürsen sakal, yukarı tükürsen bıyık.",
+      "Yaşlı insanları görünce genç oluşumun kıymetini anlıyorum."
+    ],
+    "e": "İyi ve güzel zıt değildir."
+  },
+  {
+    "id": "t14-7",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerden hangisinin sonuna soru işareti (?) konulmaz?",
+    "a": "Yusuf bir daha ne zaman gelir, bilmiyorum",
+    "w": [
+      "Siz de gitmiş miydiniz daha önce Erzurum'a",
+      "Siz bu kitapçıktaki hangi soruları çözemediniz",
+      "Kim, size burada toplantı olduğunu söyledi",
+      "Nasıl bir kitap istediğini size söylemiş miydi"
+    ],
+    "e": "Bilmiyorum ile biten cümle soru değildir."
+  },
+  {
+    "id": "t14-8",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama hatası yapılmamıştır?",
+    "a": "Akşam sizi de bekliyoruz, dedi.",
+    "w": [
+      "Güzel mi güzel bir ev?",
+      "19.Mayıs.1919",
+      "En sevdiğim meyveler…elma, armut, kirazdır.",
+      "Niçin gelmediğini sordu?"
+    ],
+    "e": "Aktarma cümlesinde virgül doğrudur."
+  },
+  {
+    "id": "t14-9",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama hatası yapılmamıştır?",
+    "a": "Çok enteresan şeyler (!) söyledi.",
+    "w": [
+      "Şirin mi şirin bir kedi yavrusu var?",
+      "Bu akşam sen de bizimle gelecek misin…",
+      "Off, yeter artık.",
+      "Bu satırları okuyunca şaşakaldım?"
+    ],
+    "e": "(!) alay bildirir."
+  },
+  {
+    "id": "t14-10",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?",
+    "a": "Sen de bizimle mi geleceksin.",
+    "w": [
+      "Üslûp, kelimeleri bir taşa kazır gibi “hakketmek” sanatıdır.",
+      "Tac Mahal’in yapımı 1632’de başlamıştır.",
+      "Her yeni eser, dış âleme yeni bir bakış gücüyle doğar.",
+      "Sanat büyüdür, mantık değil."
+    ],
+    "e": "Soru cümlesine soru işareti konur."
+  },
+  {
+    "id": "t14-11",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?",
+    "a": "Tören 12.30da bitti.",
+    "w": [
+      "Oh, mis gibi!",
+      "Kardeşi İstanbul’da yaşıyormuş.",
+      "Bu çikolatalara bayıldım!",
+      "Bu çiçekler o kadar güzel ki…"
+    ],
+    "e": "12.30’da olmalı."
+  },
+  {
+    "id": "t14-12",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?",
+    "a": "At ölür, meydan kalır, yiğit ölür, şan kalır.",
+    "w": [
+      "Sanatın aslî görevi öğretmek değil; hissettirmek, duyurmak, sezdirmektir.",
+      "Deneme Suut Kemal Yetkin’in “Günlerin Götürdüğü” isimli eserinden alınmıştır.",
+      "Balıkçılar, Ada’nın öteki kıyısına geçmişlerdi.",
+      "En sevdiğim meyveler; kiraz, çilek ve elmadır."
+    ],
+    "e": "⚠️ Anahtar A; E’deki noktalı virgül de hatalıdır."
+  },
+  {
+    "id": "t14-13",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?",
+    "a": "Ne konuşulanları dinliyor, ne de olanları anlatmak istiyordu.",
+    "w": [
+      "Geldik ama sizi bulamadık, dedi.",
+      "Akşam yemeği için sebze, meyve alacağım.",
+      "Kız çocuklarının adları Ayşe, Müge; erkek çocuklarının adları Murat, Mehmet’tir.",
+      "Düşünmek, duymak, düşlemek, sevmek gibi anlamak da insanoğlunun doğal bir özelliğidir."
+    ],
+    "e": "Ne… ne arasına virgül konmaz."
+  },
+  {
+    "id": "t14-14",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir noktalama yanlışı yapılmıştır?",
+    "a": "Şirin mi şirin bir kedisi var?",
+    "w": [
+      "Yarın mı geliyorlar?",
+      "Akşam siz de bizimle gelecek misiniz?",
+      "Hazırladığı çanta bu muymuş?",
+      "Eşyaları yerine koydun mu?"
+    ],
+    "e": "Pekiştirmede soru işareti konmaz."
+  },
+  {
+    "id": "t14-15",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir sözün yazımı yanlıştır?",
+    "a": "Sen sağol, dedikten sonra hepimize veda edip gitmişti.",
+    "w": [
+      "Ağrı Dağı’na tırmanmaya çalışan dağcılar, zor anlar yaşadı.",
+      "Uzak Doğu’da üretilen arabalar ülkemizde çok satılıyor.",
+      "KKTC’de okuyan oğlum umarım bu yıl üniversiteyi bitirecek.",
+      "Koyu bir karanlık çöktüğü zaman tarladaki bütün işler bitmeli."
+    ],
+    "e": "Sağ ol ayrıdır."
+  },
+  {
+    "id": "t14-16",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde bir yazım yanlışı yapılmıştır?",
+    "a": "Eşyalarım çanta da duruyor.",
+    "w": [
+      "Çocuklar bahçede oynuyorlar.",
+      "Seslendiğimi de duymamış mı?",
+      "Kuşlar ağaçta ötüşüyor.",
+      "Ben de geleceğim, dedi."
+    ],
+    "e": "Çantada bitişik yazılır."
+  },
+  {
+    "id": "t14-17",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde eş sesli (sesteş) bir kelime yoktur?",
+    "a": "İnce davranışlı bir insandı.",
+    "w": [
+      "O akşam balkonun kapısı aralık kalmıştı.",
+      "Yemeği ocakta unutup dışarı çıkmışsın.",
+      "Uzanıp daldan bir salkım üzüm aldım.",
+      "Geçen akşam çay içip sohbet ettiler."
+    ],
+    "e": "İnce sözcüğü burada sesteş sayılmaz."
+  },
+  {
+    "id": "t14-18",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde sayıların yazımı ile ilgili bir yanlışlık vardır?",
+    "a": "Sınava ellibeş kişi katıldı.",
+    "w": [
+      "Sinema 17.30’da başlayacak.",
+      "Cumhuriyet 29 Ekim 1923’te kuruldu.",
+      "Pazardan üç kilo elma aldım.",
+      "Toplantıda on beş kişi vardı."
+    ],
+    "e": "Elli beş ayrıdır."
+  },
+  {
+    "id": "t14-19",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde soyut bir kelime yoktur?",
+    "a": "Hafif hafif esiyordu rüzgar bu sahilde.",
+    "w": [
+      "En başta umudu olmayan adam şiir yazamaz.",
+      "Edebiyat öncelikle büyük bir özveri gerektirir.",
+      "İnce bir ruh kadar bilgi de lazımdır yazar için.",
+      "İzlerken en çok korku duyduğum film buydu."
+    ],
+    "e": "Hafif, rüzgâr gibi sözler somuttur."
+  },
+  {
+    "id": "t14-20",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde terim yoktur?",
+    "a": "Halk ve Divan edebiyatının ortak yönleri üzerine konuşuldu.",
+    "w": [
+      "Genellikle aruz ölçüsünü kullanmış bir şairdir.",
+      "Oyun, oyucular ve dekor, tam bir ahenk içinde verilmişti.",
+      "Okuduğumuz bu güzel şiirin teması \"bayrak\"tır.",
+      "Şiirin dördüncü mısraları nakarat biçiminde devam ediyor."
+    ],
+    "e": "Oyuncu, dekor terim sayılmamış."
+  },
+  {
+    "id": "t14-21",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde türetilirken ünlü düşmesine uğramış bir sözcük vardır?",
+    "a": "Kavşakta yaşanan kaza yüzünden trafik kilitlendi.",
+    "w": [
+      "Bunları bir türlü aklım almıyor.",
+      "Gönlümden ona biraz para vermek geçmişti.",
+      "Bağrım yandı, bana bir bardak su verin.",
+      "Kaybolan çocuğu bulmak için polise gitmemiz gerekiyor."
+    ],
+    "e": "⚠️ Anahtar kavşak; kaybolmak da düşme örneğidir."
+  },
+  {
+    "id": "t14-22",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde ünlem işareti (!) yanlış kullanılmıştır?",
+    "a": "Kardeşine bağırıp duruyor!",
+    "w": [
+      "Vah vah! Kadıncağız ne hallere düşmüş.",
+      "Bu parlak fikirleri(!)nereden buldun?",
+      "Ay! Sen miydin?",
+      "Hey arkadaş! Biraz bakar mısın?"
+    ],
+    "e": "Ünlem yanlış yerde."
+  },
+  {
+    "id": "t14-23",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde ünsüz türemesine uğramış sözcük vardır?",
+    "a": "Son konuştuğumuz konu hakkında sizin de görüşlerinizi almak istiyoruz.",
+    "w": [
+      "Onu arayamadığı için benimle görüşmek istemiş.",
+      "Hangi seçeneğin doğru olduğunu düşünüyorsanız onu optik forma işaretleyiniz.",
+      "Çocuk parkında oynayan çocukların neşesini gördükçe mutlu oluyorum.",
+      "Hastanede yatan bir hasta için kan bulmamız gerekiyor."
+    ],
+    "e": "Hakkında: k türemesi."
+  },
+  {
+    "id": "t14-24",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde yan anlamda kullanılan bir kelime vardır?",
+    "a": "Ayakkabının burnu yıpranmış.",
+    "w": [
+      "Çekmeceyi kapatır mısın?",
+      "Kuşun kanadı yaralı idi.",
+      "Sıcaktan burnu kanamış.",
+      "Çocuğun karnı ağrıyor."
+    ],
+    "e": "Ayakkabının burnu yan anlamdır."
+  },
+  {
+    "id": "t14-25",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı vardır?",
+    "a": "Herkezin yazma şekli, üslubu birbirinden farklıdır.",
+    "w": [
+      "Yazma bir nevi parmak izi gibidir, bu sebeple o izde kimsenin katkısı yoktur.",
+      "Yazma bir takım işidir; yazar, grubun üyelerini hesaba katmak zorundadır.",
+      "Bireysellik yazma sürecinin en önemli aşamasıdır.",
+      "Özgün olmayan bir eser sadece sağdan soldan toplanan bilgisayarlar gibidir."
+    ],
+    "e": "Herkesin olmalı."
+  },
+  {
+    "id": "t14-26",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?",
+    "a": "Bir çift sözetmeme iznin var mı, dedi.",
+    "w": [
+      "Tüfek icat oldu, mertlik bozuldu, deyip okuyup yazmayı da bırakmıştı.",
+      "İkisi de yep yeni insanlar oluvereceklerdi.",
+      "Bu dağların başında pınarlar varki suyun güzel anası pınarlar.",
+      "Oysa ki ne sanat, ne tarih bakımından hiç bir değeri yoktur."
+    ],
+    "e": "Deyip doğru yazılmıştır."
+  },
+  {
+    "id": "t14-27",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?",
+    "a": "Şehrin birçok yerinde parklar vardı.",
+    "w": [
+      "Ahmet ağa güvercinlerine gözü gibi bakıyor.",
+      "Elmanın eşkimsi bir tadı vardı.",
+      "Anlışanlı zaferlerle doludur tarihimiz.",
+      "Onu görmiyeli yıllar oldu."
+    ],
+    "e": "Birçok bitişiktir."
+  },
+  {
+    "id": "t14-28",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki cümlelerin hangisinde yazım yanlışı yoktur?",
+    "a": "Onlar da gidince evde yapayalnız kaldı.",
+    "w": [
+      "Sabahki adam, 2’inci odada sizi bekliyor.",
+      "Ondan haber almayalı yirmibir gün oldu.",
+      "Böyle davranmakla hiçte iyi yapmadığını anladı.",
+      "“Ben hata yapmadımki cezalandırılayım.” dedi"
+    ],
+    "e": "Yapayalnız doğrudur."
+  },
+  {
+    "id": "t14-29",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerden hangisinde bir ünlü düşmesi yoktur?",
+    "a": "hissetmek",
+    "w": [
+      "seyretmek",
+      "kaybolmak",
+      "kahrolmak",
+      "hapsetmek"
+    ],
+    "e": "Hissetmekte ünsüz türemesi var."
+  },
+  {
+    "id": "t14-30",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerden hangisinde bir ünsüz düşmesi yoktur?",
+    "a": "azıcık",
+    "w": [
+      "küçücük",
+      "minicik",
+      "büyücek",
+      "sıcacık"
+    ],
+    "e": "Büyücekte düşme ders anahtarına göre yoktur; k düşmesi tartışmalıdır."
+  },
+  {
+    "id": "t14-31",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerden hangisinde ünlü düşmesi olmamıştır?",
+    "a": "kitaplık",
+    "w": [
+      "kahvaltı",
+      "güllaç",
+      "nasıl",
+      "sütlaç"
+    ],
+    "e": "Kitaplıkta düşme yok."
+  },
+  {
+    "id": "t14-32",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerden hangisinde ünlü türemesi vardır?",
+    "a": "sapasağlam",
+    "w": [
+      "bembeyaz",
+      "yemyeşil",
+      "sapsarı",
+      "masmavi"
+    ],
+    "e": "Sapa-sağlam: a türer."
+  },
+  {
+    "id": "t14-33",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisi somut anlamlıdır?",
+    "a": "rüzgâr",
+    "w": [
+      "sevgi",
+      "fikir",
+      "rüya",
+      "hayal"
+    ],
+    "e": "Rüzgâr duyulur, somuttur."
+  },
+  {
+    "id": "t14-34",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisi soyut anlamlıdır?",
+    "a": "saygı",
+    "w": [
+      "elektrik",
+      "çiçek",
+      "ağaç",
+      "ev"
+    ],
+    "e": "Saygı soyuttur."
+  },
+  {
+    "id": "t14-35",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisi terimdir?",
+    "a": "kare",
+    "w": [
+      "ev",
+      "kuş",
+      "çiçek",
+      "mavi"
+    ],
+    "e": "Kare terimdir."
+  },
+  {
+    "id": "t14-36",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisi topluluk ismidir?",
+    "a": "kurul",
+    "w": [
+      "masayı",
+      "çiçeği",
+      "kuş",
+      "çocuklar"
+    ],
+    "e": "Kurul topluluk adıdır."
+  },
+  {
+    "id": "t14-37",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde bir ünlü düşmesi yoktur?",
+    "a": "affetmek",
+    "w": [
+      "burnu",
+      "alnını",
+      "doğarken",
+      "çağrışma"
+    ],
+    "e": "Affetmekte türeme var."
+  },
+  {
+    "id": "t14-38",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi olmuştur?",
+    "a": "cumartesi",
+    "w": [
+      "salı",
+      "cuma",
+      "pazar",
+      "perşembe"
+    ],
+    "e": "Cuma ertesi → cumartesi."
+  },
+  {
+    "id": "t14-39",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi vardır?",
+    "a": "burnu",
+    "w": [
+      "beniz",
+      "geniz",
+      "boyun",
+      "beyin"
+    ],
+    "e": "Burun → burnu."
+  },
+  {
+    "id": "t14-40",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünlü düşmesi yoktur?",
+    "a": "ağız",
+    "w": [
+      "alnı",
+      "karnı",
+      "genzi",
+      "burnu"
+    ],
+    "e": "Ağız yalın, düşme yok."
+  },
+  {
+    "id": "t14-41",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünlü türemesi vardır?",
+    "a": "azıcık",
+    "w": [
+      "alçacık",
+      "incecik",
+      "minicik",
+      "ufacık"
+    ],
+    "e": "Az-ı-cık: ders anahtarı."
+  },
+  {
+    "id": "t14-42",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünsüz düşmesi yoktur?",
+    "a": "açacak",
+    "w": [
+      "ufacık",
+      "minicik",
+      "küçücük",
+      "çabucak"
+    ],
+    "e": "Açacakta düşme yok."
+  },
+  {
+    "id": "t14-43",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünsüz türemesi vardır?",
+    "a": "reddetmek",
+    "w": [
+      "bahsetmek",
+      "nakletmek",
+      "emretmek",
+      "hükmetmek"
+    ],
+    "e": "Red → reddetmek."
+  },
+  {
+    "id": "t14-44",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinde ünsüz türemesi vardır?",
+    "a": "affetmek",
+    "w": [
+      "keşfetmek",
+      "kaybetmek",
+      "seyretmek",
+      "bahsetmek"
+    ],
+    "e": "Af → affetmek."
+  },
+  {
+    "id": "t14-45",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinin yazımı yanlıştır?",
+    "a": "yanlız",
+    "w": [
+      "büsbütün",
+      "güpegündüz",
+      "bilinçaltı",
+      "akşamüstü"
+    ],
+    "e": "Doğrusu yalnız."
+  },
+  {
+    "id": "t14-46",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki kelimelerin hangisinin yazımı yanlıştır?",
+    "a": "herkez",
+    "w": [
+      "her gün",
+      "hiçbir",
+      "birçok",
+      "herhangi"
+    ],
+    "e": "Doğrusu herkes."
+  },
+  {
+    "id": "t14-47",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki tarih yazımlarından hangisi yanlıştır?",
+    "a": "11.Mayıs.2015",
+    "w": [
+      "11 Mayıs 2015",
+      "11.05.2015",
+      "11/05/2015",
+      "11/V/2015"
+    ],
+    "e": "Ay adıyla nokta kullanılmaz."
+  },
+  {
+    "id": "t14-48",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdaki tek heceli sözcüklerin hangisinde ünsüz yumuşaması görülmez?",
+    "a": "Maç",
+    "w": [
+      "Çok",
+      "Kurt",
+      "Kalp",
+      "Dert"
+    ],
+    "e": "⚠️ Anahtar Maç; Çok da yumuşamaz."
+  },
+  {
+    "id": "t14-49",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdakilerden hangisi büyük ünlü uyumuna uymamaktadır?",
+    "a": "Bilgisayar",
+    "w": [
+      "Masa",
+      "Labaratuvar",
+      "Süpürge",
+      "Motor"
+    ],
+    "e": "⚠️ Anahtar A; Motor ve Labaratuvar da uymaz."
+  },
+  {
+    "id": "t14-50",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdakilerden hangisinde sayıların yazımıyla ilgili bir yanlışlık yapılmıştır?",
+    "a": "Aradan onbeş yıl geçmişti.",
+    "w": [
+      "Saatte 180 km. hızla gidiyordu.",
+      "20. yüzyıl bir bunalım yüzyılı oldu.",
+      "Beni üç beş gün sonra arayabilirsin.",
+      "8.30 vapurunu kaçırmayalım."
+    ],
+    "e": "On beş ayrıdır."
+  },
+  {
+    "id": "t14-51",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Dünyada kusursuz iki insan vardır ( ) Biri ölmüştür ( ) diğeri de doğmamıştır( )<br><br>Boş bırakılan yerlere sırasıyla, hangi noktalama işaretleri getirilmelidir?",
+    "a": "(:) (,) (.)",
+    "w": [
+      "(.) (;) (.)",
+      "(.) (,) (.)",
+      "(:) (,) (…)",
+      "(!) (,) (.)"
+    ],
+    "e": "İki nokta, virgül, nokta."
+  },
+  {
+    "id": "t14-52",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Edebiyat ( ) sanat ( ) siyaset ( ) gibi alanlarda ünlenmiş kişilerin yaşamını anlatan yazılara yaşam öyküsü denir.<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?",
+    "a": "(,) (,) (…)",
+    "w": [
+      "(;) (,) (…)",
+      "(,) (,) (;)",
+      "(:) (,) (…)",
+      "(,) (;) (,)"
+    ],
+    "e": "Sıralamada virgül, sonda üç nokta."
+  },
+  {
+    "id": "t14-53",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Erik ( ) çilek ve kiraz bahar ( ) nar ( ) elma ve armut güz meyveleridir ( )<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?",
+    "a": "( , ), ( ; ), ( , ), (. )",
+    "w": [
+      "( , ), ( : ), ( ! ), ( . )",
+      "( , ), ( ; ), ( ! ), ( .)",
+      "( , ), ( : ), ( . ), ( :)",
+      "( , ), ( ; ), ( . ), ( .)"
+    ],
+    "e": "Grupları noktalı virgül ayırır."
+  },
+  {
+    "id": "t14-54",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Gerçi bir süre sonra ( ) tam kalbimiz yalana kayıtsız kaldığında ( ) bize yalan söylemeye hiç ihtiyaç duymayacaktır neredeyse ( ) çünkü yalan hayatı bizi ilgilendirmeyecektir ( )<br><br>Bu cümlede parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?",
+    "a": "(-) (-) (,) (.)",
+    "w": [
+      "(/) (/) (;) (.)",
+      "(,) (-) (;) (.)",
+      "(… ) (,) (,) (.)",
+      "(:) (-) (,) (.)"
+    ],
+    "e": "Ara söz kısa çizgiyle ayrılır."
+  },
+  {
+    "id": "t14-55",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Aşağıdakilerden hangisinde kelime-ses olayı yanlış eşleştirilmiştir?",
+    "a": "oynuyor-ünsüz türemesi",
+    "w": [
+      "aklı-ünlü düşmesi",
+      "ufacık-ünsüz düşmesi",
+      "nasıl-ünlü düşmesi",
+      "bayrağı-ünsüz yumuşaması"
+    ],
+    "e": "Oynuyor: ünlü daralmasıdır."
+  },
+  {
+    "id": "t14-56",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Oh ( ) Geniş minderli ( ) aralıklı bir köşe ( ) Tuhafı ( ) bu aralıkların üst tarafındaki pencereler kafesli ( )<br><br>Bu parçada parantezle gösterilen yerlere sırasıyla hangi noktalama işaretleri getirilmelidir?",
+    "a": "(!) (,) (…) (,) (.)",
+    "w": [
+      "(:) (,) (.) (;) (…)",
+      "(!) (,) (.) (,) (…)",
+      "(:) (,) (.) (;) (.)",
+      "(;) (,) (.) (,) (.)"
+    ],
+    "e": "Ünlem, virgül, üç nokta."
+  },
+  {
+    "id": "t14-57",
+    "d": "t",
+    "u": "Genel Tekrar",
+    "q": "Yer adlarına ilk isimden sonra gelen “deniz, nehir, göl, dağ, boğaz vb.” tür bildiren isimler büyük harfle başlar.<br><br>Yukarıdaki kurala göre, aşağıdaki cümlelerde altı çizili bölümlerden hangisinin yazımı yanlıştır?<br><small>Altı çizili: göl, ova, nehir ve dağ adları</small>",
+    "a": "Erciyes dağı, Kayseri il sınırları içinde yer almaktadır.",
+    "w": [
+      "Aral Gölü, dünyanın en derin göllerinden biridir.",
+      "Haymana Ovası, Ankara ile Konya arasındadır.",
+      "Yunanistan’la aramızdaki sınır Meriç Nehri’dir.",
+      "Türkiye’nin en büyük gölü Van Gölü’dür."
+    ],
+    "e": "Erciyes Dağı büyük yazılır."
+  }
+];
 const Q=[...parse(INK,'i'),...parse(TR,'t'),...TRQ];
 const H=HAP.split('\n').map(l=>{const[d,u,b,o,t]=l.split('|');return{d,u,b,o,t}});
 const $=id=>document.getElementById(id),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-let S={wrong:[],done:[],known:[],streak:0,last:'',dark:true};
+let S={wrong:[],done:[],known:[],again:[],exam:'2026-12-26T10:00',streak:0,last:'',dark:true};
 try{Object.assign(S,JSON.parse(localStorage.kamp2||'{}'))}catch(e){}
 const save=()=>{try{localStorage.kamp2=JSON.stringify(S)}catch(e){}};
 let tab='home',F={d:'',u:'',n:'Tümü',time:'kapalı',s:''},X=null,ci=0,timer;
@@ -121,29 +2659,61 @@ function quiz(){
     const ok=X.res.filter(Boolean).length,g={},bad=X.list.filter((q,i)=>!X.res[i]);
     X.list.forEach((q,i)=>{const k=name[q.d]+' / '+q.u;g[k]=g[k]||[0,0];g[k][1]++;if(X.res[i])g[k][0]++});
     X.bad=bad;
-    return `<h2><span id="score">${Math.round(ok/X.list.length*100)}</span> puan (${ok}/${X.list.length})</h2><div class="bar"><i style="width:${ok/X.list.length*100}%"></i></div>`+Object.entries(g).map(([k,[a,b]])=>`<div class="c">${k}: ${a}/${b}</div>`).join('')+bad.map(q=>`<div class="c"><b>${q.q}</b><br>Doğrusu: ${q.a}<br><small>${q.e}</small></div>`).join('')+(bad.length?btn('Yanlışları tekrar çöz',"start(X.bad,'Tümü','kapalı')",'p'):'')+btn('Bitir',"go('home')");
+    return `<h2>${ic('cup')} <span id="score">${Math.round(ok/X.list.length*100)}</span> puan (${ok}/${X.list.length})</h2><div class="bar"><i style="width:${ok/X.list.length*100}%"></i></div>`+Object.entries(g).map(([k,[a,b]])=>`<div class="c">${k}: ${a}/${b}</div>`).join('')+bad.map(q=>`<div class="c"><b>${q.q}</b><br>Doğrusu: ${q.a}<br><small>${q.e}</small></div>`).join('')+(bad.length?btn('Yanlışları tekrar çöz',"start(X.bad,'Tümü','kapalı')",'p'):'')+btn('Bitir',"go('home')");
   }
   accent(q.d);const p=X.pick!==null;
   return `<p>${X.i+1}/${X.list.length} <span id="time">${X.mode=='kapalı'?'':X.left+' sn'}</span></p><h3>${q.q}</h3>`+X.o.map((o,k)=>btn(o,`answer(${k})`,p?(o===q.a?'ok':k===X.pick?'no':''):'')).join('')+(p?`<div class="c">${X.res[X.i]?'🎉 Doğru.':'❌ Yanlış.'} <b>Hoca notu:</b> ${q.e}</div>`+btn('Sonraki','next()','p'):'');
 }
 const cards=()=>[...Q.map(x=>({id:x.id,d:x.d,u:x.u,f:x.q+(x.d=='t'?'<br><small>• '+[x.a,...x.w].sort().join('<br>• ')+'</small>':''),b:x.a,n:x.e})),...H.map((x,i)=>({id:'h'+i,d:x.d,u:x.u,f:x.b,b:x.o,n:'⚠️ '+x.t}))].filter(x=>(!F.d||x.d==F.d)&&(!F.u||x.u==F.u));
-function mark(id,k){S.known=S.known.filter(i=>i!=id);if(k)S.known.push(id);save();ci++;render()}
+function mark(id,k){S.known=S.known.filter(i=>i!=id);S.again=S.again.filter(i=>i!=id);(k?S.known:S.again).push(id);save();ci++;render()}
 function flash(){
   const l=cards().sort((a,b)=>S.known.includes(a.id)-S.known.includes(b.id));
   if(!F.order||F.key!=F.d+F.u){F.key=F.d+F.u;F.order=l.map(x=>x.id)}
   const c=l.find(x=>x.id==F.order[ci%F.order.length]);if(!c)return filters([...Q,...H]);accent(c.d);
-  return filters([...Q,...H])+`<p>${ci%l.length+1}/${l.length}, bilinen: ${l.filter(x=>S.known.includes(x.id)).length}</p><button class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="c face">${c.f}</div><div class="c face back"><b>${c.b}</b><p class="trap">${c.n}</p></div></div></button><div class="row">${btn('Biliyorum',`mark('${c.id}',1)`,'ok')}${btn('Tekrar et',`mark('${c.id}',0)`,'no')}</div>`;
+  return filters([...Q,...H])+`<p>${ci%l.length+1}/${l.length}, biliyorum: ${l.filter(x=>S.known.includes(x.id)).length}, tekrar: ${l.filter(x=>S.again.includes(x.id)).length}</p><div class="bar"><i style="width:${l.filter(x=>S.known.includes(x.id)).length/l.length*100}%"></i></div><button class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="c face">${c.f}</div><div class="c face back"><b>${c.b}</b><p class="trap">${c.n}</p></div></div></button><div class="row">${btn('Biliyorum',`mark('${c.id}',1)`,'ok')}${btn('Tekrar et',`mark('${c.id}',0)`,'no')}</div>`;
 }
 const hapList=()=>H.filter(x=>(!F.d||x.d==F.d)&&(!F.u||x.u==F.u)&&(x.b+x.o+x.t).toLocaleLowerCase('tr').includes(F.s.toLocaleLowerCase('tr'))).map(x=>`<div class="c"><small>${name[x.d]}</small><h3>${x.b}</h3>${x.o}<p class="trap">⚠️ <b>Hocanın klasik tuzağı:</b> ${x.t}</p></div>`).join('')||'<p>Sonuç yok.</p>';
+const PATHS={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',hap:'M4 4h6a2 2 0 012 2v14a3 3 0 00-3-2H4zM20 4h-6a2 2 0 00-2 2v14a3 3 0 013-2h5z',cards:'M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',quiz:'M12 20h9M16 3l5 5L8 21H3v-5z',trap:'M13 2L3 14h8l-1 8 11-13h-8z',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1',moon:'M21 13A9 9 0 1111 3a7 7 0 0010 10z',cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H3a4 4 0 004 5M17 6h4a4 4 0 01-4 5M12 14v5M8 21h8'};
+function ic(k){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[k]}"/></svg>`}
+function left(){const s=Math.floor((new Date(S.exam)-Date.now())/1000);return s>0?`${Math.floor(s/86400)} gün ${Math.floor(s/3600)%24} sa ${Math.floor(s/60)%60} dk ${s%60} sn`:'Sınav zamanı. Başarılar!'}
+setInterval(()=>{const e=$('cd');if(e)e.textContent=left()},1000);
+let weak=[];
 function home(){
   accent('t');
-  return `<p>Günlük seri: ${S.streak} gün 🔥</p>`+['t','i'].map(d=>{const l=Q.filter(x=>x.d==d),n=l.filter(x=>S.done.includes(x.id)).length;accentColor=d=='i'?'#d97706':'#4f46e5';return `<div class="c">${name[d]}: ${n}/${l.length}<div class="bar"><i style="width:${l.length?n/l.length*100:0}%;background:${accentColor}"></i></div></div>`}).join('')+btn(`Hata Defterimde ${wrongs().length} soru var`,"start(wrongs(),'Tümü','kapalı')")+btn('10 Dk Hızlı Tekrar (Karışık)',"start(Q,20,'10dk')",'p')+btn('20 Soruluk Deneme',"start(Q,20,'toplam')")+btn('Sadece Yanlışlarımdan Çöz',"start(wrongs(),'Tümü','kapalı')");
+  const g={};Q.forEach(x=>{if(!S.done.includes(x.id))return;const k=x.d+'|'+x.u,o=g[k]||(g[k]={d:x.d,u:x.u,n:0,w:0});o.n++;if(S.wrong.includes(x.id))o.w++});
+  weak=Object.values(g).filter(o=>o.w).sort((a,b)=>b.w/b.n-a.w/a.n).slice(0,5);
+  return `<div class="c"><small>Sınava kalan süre</small><div class="big" id="cd">${left()}</div><input type="datetime-local" aria-label="Sınav tarihi" value="${S.exam}" onchange="S.exam=this.value||S.exam;save()">Günlük seri: ${S.streak} gün 🔥</div><div class="grid">`
+  +['t','i'].map(d=>{const l=Q.filter(x=>x.d==d),n=l.filter(x=>S.done.includes(x.id)).length,y=Math.round(n/l.length*100)||0;return `<div class="c"><b>${name[d]}</b>: %${y} (${n}/${l.length})<div class="bar"><i style="width:${y}%;background:${d=='i'?'#d97706':'#4f46e5'}"></i></div></div>`}).join('')
+  +btn(ic('trap')+' 10 Dk Hızlı Tekrar (Karışık)',"start(Q,20,'10dk')",'p')+btn(ic('quiz')+' 20 Soruluk Deneme',"start(Q,20,'toplam')")+btn(`Hata Defterimde ${wrongs().length} soru var`,"start(wrongs(),'Tümü','kapalı')")+btn(ic('trap')+' Ters Köşe oyna',"go('trap')")
+  +`</div><h3>Zayıf noktaların</h3>`+(weak.map((o,i)=>btn(`${name[o.d]}, ${isNaN(o.u)?o.u:o.u+'. ünite'}: ${o.w} yanlış / ${o.n} çözülen`,`weakStart(${i})`)).join('')||'<p>Soru çözdükçe zayıf konuların burada listelenir.</p>');
 }
+function weakStart(i){const o=weak[i];start(Q.filter(x=>x.d==o.d&&x.u==o.u),'Tümü','kapalı')}
+function chips(){const u=[...new Set(H.filter(x=>!F.d||x.d==F.d).map(x=>x.u))];return '<div class="chips">'+['',...u].map(v=>btn(v?(isNaN(v)?v:v+'. ünite'):'Tümü',`set('u','${v}')`,F.u==v?'p':'')).join('')+'</div>'}
+const TRAPS=[['İlk Temsil Heyeti nerede oluştu?','Erzurum','Sivas'],['Tüm cemiyetler nerede birleşti?','Sivas','Erzurum'],['Kapitülasyonları genişleten','Sevr','Lozan'],['Kapitülasyonları tamamen kaldıran','Lozan','Sevr'],['Tekâlif-i Milliye hangi savaştan önce?','Sakarya','I. İnönü'],['I. İnönü sonrası antlaşma','Moskova','Kars'],['TBMM’nin ilk antlaşması','Gümrü','Ankara'],['Mudanya’da temsilci','İsmet Paşa','Kâzım Karabekir'],['Azerice','Şive','Lehçe'],['Yakutça','Lehçe','Şive'],['Trabzon konuşması','Ağız','Şive'],['“Burnu”','Ünlü düşmesi','Ünsüz düşmesi'],['“Affetmek”','Ünsüz türemesi','Ünlü türemesi'],['“Küçücük”','Ünsüz düşmesi','Ünlü düşmesi'],['“Körpü”','Göçüşme','Ünlü daralması'],['“Ankaralı” nasıl yazılır?','Kesmesiz','Kesmeyle']];
+let T=null,score=0,run=0;
+function newTrap(){let i;do i=Math.floor(Math.random()*TRAPS.length);while(T&&TRAPS[i][0]==T.s);const[s,a,b]=TRAPS[i];T={s,a,o:mix([a,b]),p:null}}
+function trap(){
+  if(!T)newTrap();const p=T.p!==null;
+  return `<h2>${ic('trap')} Ters Köşe</h2><p>Puan: ${score}, seri: ${run}</p><div class="c big">${T.s}</div><div class="row">`+T.o.map((o,i)=>btn(o,`pickTrap(${i})`,p?(o==T.a?'ok pulse':i==T.p?'no shake':''):'')).join('')+'</div>'+(p?btn('Sıradaki','nextTrap()','p'):'');
+}
+function pickTrap(i){if(T.p!==null)return;T.p=i;if(T.o[i]==T.a){score++;run++}else run=0;render();if(run)boom()}
+function nextTrap(){slide('#v',()=>{newTrap();render()})}
+function boom(){
+  if(calm())return;
+  for(let i=0;i<28;i++){const e=document.createElement('i');e.className='fx';e.style.background=['#10b981','#4f46e5','#f59e0b','#ec4899'][i%4];document.body.append(e);
+  e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*360-180}px,${Math.random()*320-220}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>e.remove()}
+}
+addEventListener('keydown',e=>{
+  if(tab!='quiz'||!X||!X.list[X.i]||e.repeat||/INPUT|SELECT/.test(e.target.tagName))return;
+  const k=+e.key-1;
+  if(X.pick===null&&k>=0&&k<X.o.length)answer(k);
+  else if(X.pick!==null&&e.key=='Enter'){e.preventDefault();next()}
+});
 let accentColor;
 function render(){
   theme();if(tab!='quiz')accent(F.d);
-  $('m').innerHTML=btn(S.dark?'☀️ Açık tema':'🌙 Koyu tema','S.dark=!S.dark;save();render()')+'<div id="v">'+(tab=='home'?home():tab=='quiz'?quiz():tab=='cards'?flash():filters(H)+`<input placeholder="Ara" value="${F.s}" oninput="F.s=this.value;$('hl').innerHTML=hapList()"><div id="hl">${hapList()}</div>`)+'</div>';
-  $('n').innerHTML=[['home','Panel'],['quiz','Sınav'],['cards','Kartlar'],['hap','Hap Bilgi']].map(([k,t])=>btn(t,`go('${k}')`,tab==k?'p':'')).join('');
+  $('m').innerHTML=btn(S.dark?ic('sun')+' Açık tema':ic('moon')+' Koyu tema','S.dark=!S.dark;save();render()')+'<div id="v">'+(tab=='home'?home():tab=='quiz'?quiz():tab=='cards'?flash():tab=='trap'?trap():filters(H)+chips()+`<input placeholder="Ara" value="${F.s}" oninput="F.s=this.value;$('hl').innerHTML=hapList()"><div id="hl">${hapList()}</div>`)+'</div>';
+  $('n').innerHTML=[['home','Panel'],['quiz','Sınav'],['cards','Kartlar'],['hap','Hap Bilgi'],['trap','Ters Köşe']].map(([k,t])=>btn(ic(k)+'<span>'+t+'</span>',`go('${k}')`,tab==k?'p':'')).join('');
 }
 
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,6 +2747,7 @@ answer=function(k){
   doAnswer(k);
   document.querySelector('#v button.ok')?.classList.add('pulse');
   document.querySelector('#v button.no')?.classList.add('shake');
+  if(X.res[X.i])boom();
 };
 render();
 </script></body></html>
