@@ -13,6 +13,22 @@ button{cursor:pointer;min-height:50px}button:active{transform:scale(.98)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}nav button{margin:0;border:0;border-radius:0;text-align:center;font-size:13px}
 .flip{perspective:900px;padding:0;border:0;background:none}.in{display:grid;transform-style:preserve-3d;transition:transform .5s}.flip.on .in{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:center}.back{transform:rotateY(180deg)}
+
+button{transition:transform .15s,filter .2s,background-color .25s,border-color .25s}
+@media(hover:hover){button:not(.flip):hover{filter:brightness(1.1)}}
+button:not(.flip):active{transform:scale(.98)}
+.flip{perspective:1200px}.flip:active{transform:none}.in{transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.up{animation:up .5s cubic-bezier(.16,1,.3,1) backwards}
+.from-r{animation:fr .4s cubic-bezier(.16,1,.3,1) backwards}
+.to-l{animation:tl .18s ease-in forwards;pointer-events:none}
+.pulse{animation:pulse .8s ease-out 2}.shake{animation:shake .4s}
+.bar i{transition:width 1s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes fr{from{opacity:0;transform:translateX(36px)}}
+@keyframes tl{to{opacity:0;transform:translateX(-36px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #10b981aa}100%{box-shadow:0 0 0 12px #10b98100}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="m"></main><nav id="n"></nav>
 <script>
 // Satır biçimi: ünite|soru|doğru|yanlış|hoca notu  (D = Doğru, Y = Yanlış)
@@ -105,7 +121,7 @@ function quiz(){
     const ok=X.res.filter(Boolean).length,g={},bad=X.list.filter((q,i)=>!X.res[i]);
     X.list.forEach((q,i)=>{const k=name[q.d]+' / '+q.u;g[k]=g[k]||[0,0];g[k][1]++;if(X.res[i])g[k][0]++});
     X.bad=bad;
-    return `<h2>${Math.round(ok/X.list.length*100)} puan (${ok}/${X.list.length})</h2>`+Object.entries(g).map(([k,[a,b]])=>`<div class="c">${k}: ${a}/${b}</div>`).join('')+bad.map(q=>`<div class="c"><b>${q.q}</b><br>Doğrusu: ${q.a}<br><small>${q.e}</small></div>`).join('')+(bad.length?btn('Yanlışları tekrar çöz',"start(X.bad,'Tümü','kapalı')",'p'):'')+btn('Bitir',"go('home')");
+    return `<h2><span id="score">${Math.round(ok/X.list.length*100)}</span> puan (${ok}/${X.list.length})</h2><div class="bar"><i style="width:${ok/X.list.length*100}%"></i></div>`+Object.entries(g).map(([k,[a,b]])=>`<div class="c">${k}: ${a}/${b}</div>`).join('')+bad.map(q=>`<div class="c"><b>${q.q}</b><br>Doğrusu: ${q.a}<br><small>${q.e}</small></div>`).join('')+(bad.length?btn('Yanlışları tekrar çöz',"start(X.bad,'Tümü','kapalı')",'p'):'')+btn('Bitir',"go('home')");
   }
   accent(q.d);const p=X.pick!==null;
   return `<p>${X.i+1}/${X.list.length} <span id="time">${X.mode=='kapalı'?'':X.left+' sn'}</span></p><h3>${q.q}</h3>`+X.o.map((o,k)=>btn(o,`answer(${k})`,p?(o===q.a?'ok':k===X.pick?'no':''):'')).join('')+(p?`<div class="c">${X.res[X.i]?'🎉 Doğru.':'❌ Yanlış.'} <b>Hoca notu:</b> ${q.e}</div>`+btn('Sonraki','next()','p'):'');
@@ -126,8 +142,41 @@ function home(){
 let accentColor;
 function render(){
   theme();if(tab!='quiz')accent(F.d);
-  $('m').innerHTML=btn(S.dark?'☀️ Açık tema':'🌙 Koyu tema','S.dark=!S.dark;save();render()')+(tab=='home'?home():tab=='quiz'?quiz():tab=='cards'?flash():filters(H)+`<input placeholder="Ara" value="${F.s}" oninput="F.s=this.value;$('hl').innerHTML=hapList()"><div id="hl">${hapList()}</div>`);
+  $('m').innerHTML=btn(S.dark?'☀️ Açık tema':'🌙 Koyu tema','S.dark=!S.dark;save();render()')+'<div id="v">'+(tab=='home'?home():tab=='quiz'?quiz():tab=='cards'?flash():filters(H)+`<input placeholder="Ara" value="${F.s}" oninput="F.s=this.value;$('hl').innerHTML=hapList()"><div id="hl">${hapList()}</div>`)+'</div>';
   $('n').innerHTML=[['home','Panel'],['quiz','Sınav'],['cards','Kartlar'],['hap','Hap Bilgi']].map(([k,t])=>btn(t,`go('${k}')`,tab==k?'p':'')).join('');
 }
+
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=render,doNext=next,doMark=mark,doAnswer=answer;
+let seen=[],busy=false;
+function fill(){
+  if(calm())return;
+  document.querySelectorAll('.bar i').forEach(b=>{const w=b.style.width;b.style.width='0';b.offsetWidth;b.style.width=w});
+  const s=$('score');if(!s)return;
+  const end=+s.textContent,t0=performance.now();s.textContent=0;
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1000));s.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+render=function(){
+  draw();
+  const now=[tab,X,!!X&&X.i>=X.list.length];
+  if(now.some((v,i)=>v!==seen[i])){seen=now;$('v').classList.add('up');scrollTo(0,0);fill()}
+};
+function slide(sel,change){
+  if(busy)return;
+  const el=document.querySelector(sel);
+  if(calm()||!el)return change();
+  busy=true;el.classList.add('to-l');
+  const x=X,t=tab;
+  setTimeout(()=>{busy=false;if(x!==X||t!==tab)return;change();const n=document.querySelector(sel);if(n&&!n.classList.contains('up'))n.classList.add('from-r')},180);
+}
+next=()=>slide('#v',doNext);
+mark=(id,k)=>slide('.flip',()=>doMark(id,k));
+answer=function(k){
+  if(X.pick!==null)return;
+  doAnswer(k);
+  document.querySelector('#v button.ok')?.classList.add('pulse');
+  document.querySelector('#v button.no')?.classList.add('shake');
+};
 render();
 </script></body></html>
